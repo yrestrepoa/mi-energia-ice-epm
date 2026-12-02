@@ -1,6 +1,8 @@
 # Mi Energía · Índice de Comportamiento Energético (ICE)
 Propuesta para la **Hackatón Innóvate Grupo EPM 2026**: inteligencia energética del hogar para mitigar el fenómeno de El Niño.
 
+**Plataforma en línea:** https://yrestrepoa.github.io/mi-energia-ice-epm/
+
 ## La idea
 Un mismo motor, el **ICE (0-100)**, calculado cada noche con la lectura horaria del medidor inteligente, que llega a los hogares por tres canales en fases:
 
