@@ -367,7 +367,7 @@ html.rm *,html.rm *::before{animation:none!important;transition:none!important}
     <div class="card c7"><h3>Consumo mensual (kWh)</h3><p class="hint">Medidor inteligente. La línea punteada es el consumo de subsistencia (130 kWh).</p><svg id="monthly" viewBox="0 0 640 230" width="100%"></svg></div>
     <div class="card c5 tech"><h3>Día típico (kWh por hora)</h3><p class="hint">La franja naranja es la hora punta</p><svg id="hourly" viewBox="0 0 460 230" width="100%"></svg>
       <div class="legend"><span><i style="background:var(--brand)"></i>Hoy</span><span id="lgShift" class="hidden"><i style="background:var(--peak)"></i>Moviendo 30% de la punta</span></div></div>
-    <div class="card c7"><h3>Portafolio sugerido</h3><p class="hint">3 productos en orden de prioridad, cada uno con la razón tomada de su consumo</p><div id="recs"></div></div>
+    <div class="card c7"><h3>Portafolio sugerido</h3><p class="hint">3 productos del portafolio oficial, en orden de prioridad, con la razón tomada de su consumo</p><div id="recs"></div></div>
     <div class="card c5"><h3>Facturas</h3><p class="hint">Últimos periodos y estado de pago</p><div id="payRow" class="hidden" style="margin-bottom:10px"><button class="paybtn" onclick="show('factura')">Pagar o ver opciones</button></div><table><thead><tr><th>Periodo</th><th class="num">kWh</th><th class="num">Valor</th><th>Estado</th></tr></thead><tbody id="bills"></tbody></table></div>
   </div>
 </section>
@@ -614,7 +614,7 @@ const SUBN={eficiencia:'Eficiencia',punta:'Flexibilidad punta',pago:'Salud de pa
 const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const mesTxt=s=>{const[y,m]=s.split('-');return MES[+m-1]+' '+y.slice(2)};
 const badge=(txt,col)=>`<span class="badge" style="background:color-mix(in srgb,${col} 13%,#fff);color:${col}">${txt}</span>`;
-const ICO={'Plan Hora':'🌙','Recambio':'🧊','Energía Prepago':'💳','Ducha':'🚿','Energía solar':'☀️','Prosumidor':'🔋','Reto':'🏆'};
+const ICO={'Energía prepago':'💳','Eficiencia':'🔍','EPM a tu puerta':'🛠️','Solar comunitaria':'🏘️','Solar + Baterías':'🔋','Solar':'☀️'};
 const icoFor=p=>{for(const k in ICO)if(p.startsWith(k))return ICO[k];return '💡'};
 let st={h:IDS[0],nino:false};
 
@@ -710,7 +710,7 @@ function renderHogar(){
   const cr=el('line',{y1:T,y2:T+Hh,stroke:'#202020',opacity:0},s2);const hit=el('rect',{x:L2,y:T,width:W2,height:Hh,fill:'transparent'},s2);
   hit.onmousemove=e=>{const r=s2.getBoundingClientRect();const i=Math.max(0,Math.min(23,Math.round(((e.clientX-r.left)/r.width*460-L2)/(W2/23))));cr.setAttribute('x1',x(i));cr.setAttribute('x2',x(i));cr.setAttribute('opacity',.3);showTip(e,`<b>${i}:00</b><br>Hoy: ${fmt(c[i],3)} kWh`+(st.nino?`<br>Moviendo cargas: ${fmt(sh[i],3)} kWh`:''))};
   hit.onmouseleave=()=>{hideTip();cr.setAttribute('opacity',0)};document.getElementById('lgShift').classList.toggle('hidden',!st.nino);
-  document.getElementById('recs').innerHTML=h.portafolio.map((p,k)=>`<div class="rec"><div class="ico">${icoFor(p.producto)}</div><div><b>${k+1}. ${p.producto}</b><p>${p.razon}</p></div><div class="save"><b style="color:var(--brand)">−${fmt(p.kwh_mes,1)} kWh</b><br>${cop(p.cop_mes)}/mes</div></div>`).join('')+`<p class="muted">Ahorro total estimado: <b>${cop(h.portafolio.reduce((s,p)=>s+p.cop_mes,0))} al mes</b>.</p>`;
+  document.getElementById('recs').innerHTML=h.portafolio.map((p,k)=>`<div class="rec"><div class="ico">${icoFor(p.producto)}</div><div><b>${k+1}. ${p.producto}</b> <span class="tag real" title="${p.que_es}">${p.codigo}</span><p>${p.razon}</p></div><div class="save"><b style="color:var(--brand)">−${fmt(p.kwh_mes,1)} kWh</b><br>${cop(p.cop_mes)}/mes</div></div>`).join('')+`<p class="muted">Ahorro total estimado: <b>${cop(h.portafolio.reduce((s,p)=>s+p.cop_mes,0))} al mes</b>.</p>`;
   document.getElementById('bills').innerHTML=[...h.facturas].reverse().slice(0,6).map(b=>{const s=b.estado==='Pendiente'?badge('◷ Pendiente','#d9581a'):b.estado==='Cancelada'?badge('Cancelada','#666666'):b.retraso>5?badge(`! ${b.retraso} días tarde`,'#c62828'):badge('✓ A tiempo','#007934');
     return `<tr><td>${mesTxt(b.fecha.slice(0,7))}</td><td class="num">${fmt(b.kwh,1)}</td><td class="num">${cop(b.valor)}</td><td>${s}</td></tr>`}).join('');
 }
@@ -891,7 +891,7 @@ function renderCampanas(){
   A.querySelectorAll('button').forEach(b=>b.onclick=()=>{acc=b.dataset.k;renderCampanas()});
   const T=camTargets(),n=IDS.length,scale=1e6/n;
   const mw=T.reduce((s,id)=>s+H[id].kw_evitable,0)*ACC[acc].resp*scale/1000;
-  const copm=T.reduce((s,id)=>s+(acc==='pago'?0:H[id].kw_evitable*30*ACC[acc].resp*H[id].tarifa)+(acc==='pago'?H[id].portafolio.find(p=>p.producto.startsWith('Energía Prepago'))?.cop_mes||0:0),0)*scale;
+  const copm=T.reduce((s,id)=>s+(acc==='pago'?0:H[id].kw_evitable*30*ACC[acc].resp*H[id].tarifa)+(acc==='pago'?H[id].portafolio.find(p=>p.codigo==='PREPAGO')?.cop_mes||0:0),0)*scale;
   document.getElementById('cN').textContent=fmt(Math.round(T.length*scale));
   document.getElementById('cN2').textContent=`${T.length} de ${n} hogares de la muestra, proyectado a 1.000.000`;
   document.getElementById('cMw').textContent=acc==='pago'?'—':fmt(mw,1)+' MW';
@@ -1093,8 +1093,8 @@ function renderClim(){
   el('text',{x:x(4),y:T+Hh+14,'text-anchor':'middle','font-size':10,fill:'#666'},s).textContent='Últimos 12 meses';el('text',{x:x(14.5),y:T+Hh+14,'text-anchor':'middle','font-size':10,fill:'#f47230'},s).textContent='Pronóstico';
 }
 // ===== ESCUDO TARIFARIO =====
-function shieldOffer(h){const pre=h.portafolio.find(p=>p.producto.startsWith('Energía Prepago'));
-  return h.p_mora>=.5?'Energía Prepago EPM: medidor sin costo de instalación, deuda financiada a 0% de interés (10% de cada recarga abona la deuda)':h.kwh_mes>180?'Financiación de nevera eficiente en la factura':'Revisión de subsidio y plan de pagos'}
+function shieldOffer(h){
+  return h.p_mora>=.5?'Energía Prepago EPM: medidor sin costo de instalación, deuda financiada a 0% de interés (10% de cada recarga abona la deuda)':h.kwh_mes>180?'Eficiencia energética (diagnóstico energético profundo) para bajar el consumo antes del alza':'Revisión de subsidio y plan de pagos'}
 function renderShield(){
   const c=document.getElementById('shieldCard');if(!c)return;const P=INT[nInt],R=riskAt(P.alza),n=IDS.length;
   c.innerHTML=`<h3>🛡️ Escudo tarifario</h3><p class="hint">Antes de que suba la tarifa (+${P.alza}%), la plataforma ofrece ayuda automática a los hogares vulnerables, para que no caigan en mora.</p>
