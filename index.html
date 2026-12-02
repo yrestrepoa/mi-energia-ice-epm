@@ -142,13 +142,9 @@ html.rm .scene *{animation:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .chan{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.chan a,.chan div{display:block;border:1px solid var(--line);border-radius:12px;padding:12px;text-decoration:none;color:var(--ink);font-size:13px}.chan a:hover{border-color:var(--brand)}.chan b{display:block;font-size:14.5px;margin:4px 0 2px;color:var(--deep)}
 @media(max-width:900px){.chan{grid-template-columns:1fr 1fr}}
-.juryb{border:1px solid var(--brand);background:#fff;color:var(--deep);border-radius:999px;padding:7px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
-.jury{position:fixed;inset:0;z-index:30;background:rgba(3,32,15,.55);display:grid;place-items:center;padding:16px}.jury.hidden{display:none}
-.jbox{background:#fff;border-radius:20px;max-width:980px;width:100%;max-height:90vh;overflow:auto;padding:22px;position:relative}.jbox h2{margin:0 0 4px}
-.jx{position:absolute;right:14px;top:12px;border:0;background:#f1f4f2;border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer}
-.jcols{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.jcols{grid-template-columns:1fr}}
-.jrow{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}.jrow b{display:block}.jrow .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
-.jrow button,.jrow a{margin-left:auto;flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px;font:inherit;font-size:12px;cursor:pointer;color:var(--deep);text-decoration:none;white-space:nowrap}
+.chatfab{position:fixed;right:20px;bottom:20px;z-index:15;border:0;border-radius:999px;background:var(--brand);color:#fff;font:inherit;font-weight:700;font-size:22px;padding:12px 18px;display:flex;align-items:center;gap:8px;box-shadow:0 10px 30px rgba(0,121,52,.4);cursor:pointer}.chatfab span{font-size:14.5px}.chatfab.hidden,.chatpop.hidden{display:none}
+.chatpop{position:fixed;right:20px;bottom:86px;z-index:16;width:380px;max-width:calc(100vw - 24px);box-shadow:0 20px 60px rgba(0,0,0,.3);border-radius:24px}
+.chatpop .screen{height:min(600px,calc(100vh - 120px))}.chatx{position:absolute;right:10px;top:10px;z-index:2;border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:50%;width:30px;height:30px;cursor:pointer}
 .paybtn{border:0;background:var(--brand);color:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
 .fchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.fchips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font:inherit;font-size:12.5px;cursor:pointer}
 .fchips button.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
@@ -242,31 +238,37 @@ html.rm *,html.rm *::before{animation:none!important;transition:none!important}
   </div>
  </div>
 </div>
+<button id="chatFab" class="chatfab hidden" onclick="toggleChat()" aria-expanded="false" aria-controls="chatPop">💬<span>Pregúntame</span></button>
+<div id="chatPop" class="chatpop hidden" role="dialog" aria-label="Asistente Mi Energía"><button class="chatx" onclick="toggleChat(false)" aria-label="Cerrar asistente">✕</button><div class="screen">
+      <div class="wa-top"><div class="av"><svg xmlns="http://www.w3.org/2000/svg" width="94" height="41.578" viewBox="0 0 94 41.578"><g transform="translate(-250 -63.932)"><path d="M912.259-76.025A7.022,7.022,0,0,1,905.2-83.1a7.013,7.013,0,0,1,7.061-7.017A7.16,7.16,0,0,1,919.45-83.1,7.17,7.17,0,0,1,912.259-76.025Zm-.06-18.354a11.288,11.288,0,0,0-11.3,10.827v20.063a2.391,2.391,0,0,0,2.392,2.392,2.349,2.349,0,0,0,2.375-2.418v-10.91a11.535,11.535,0,0,0,6.426,2.284,11.17,11.17,0,0,0,11.454-11.022A11.126,11.126,0,0,0,912.2-94.379Z" transform="translate(-626.667 166.606)" fill="#007934" fill-rule="evenodd"/><path d="M857.53-80.345a6.9,6.9,0,0,0,6.227,4.179,8.207,8.207,0,0,0,4.806-1.434c2.449-1.7,4.516,1.379,2.657,2.946a12.373,12.373,0,0,1-7.548,2.515,10.933,10.933,0,0,1-10.787-11.184,11.107,11.107,0,0,1,10.81-11.056,10.689,10.689,0,0,1,9.508,5.4c1.583,2.809,2.025,7.164-2.175,7.182H858.286c-1.2,0-.961.851-.756,1.456m6.316-10.133A7.007,7.007,0,0,0,857.7-86.77a.811.811,0,0,0,.792,1.22h10.668c.71,0,.834-.724.5-1.362A6.490,6.490,0,0,0,863.846-90.478Z" transform="translate(-602.885 166.608)" fill="#007934" fill-rule="evenodd"/><path d="M1023.084-106.665a3.771,3.771,0,0,0,3.773,3.772,3.771,3.771,0,0,0,3.771-3.772,3.771,3.771,0,0,0-3.771-3.771,3.772,3.772,0,0,0-3.773,3.771m-.378,0a4.145,4.145,0,0,1,4.146-4.144A4.144,4.144,0,0,1,1031-106.67a4.146,4.146,0,0,1-4.144,4.146A4.147,4.147,0,0,1,1022.706-106.67Z" transform="translate(-686.996 174.746)" fill="#007934" fill-rule="evenodd"/><path d="M1028.025-102.565h.559v-1.811h.619l1.046,1.811h.7l-1.164-1.874a1.1,1.1,0,0,0,1.007-1.085c0-.517-.267-1.15-1.316-1.150h-1.447Zm.559-3.621h.731c.44,0,.881.1.881.662s-.441.66-.881.66h-.731Z" transform="translate(-689.63 172.696)" fill="#007934" fill-rule="evenodd"/><path d="M966.514-78.892V-84.1a5.208,5.208,0,0,0-5.207-5.212A5.209,5.209,0,0,0,956.1-84.1v5.2a2.461,2.461,0,0,1-2.46,2.452,2.414,2.414,0,0,1-2.453-2.452l.024-4.834c0-7.166,5.292-10.64,10.053-10.64a9.589,9.589,0,0,1,7.643,3.652,9.845,9.845,0,0,1,7.660-3.650c5.978,0,10.424,5.148,10.657,11.112.209,5.351-1.940,14.282-13.362,18.755a2.427,2.427,0,0,1-3.191-2.441,2.549,2.549,0,0,1,1.991-2.354,13.294,13.294,0,0,0,9.940-14.310c-.481-3.262-2.407-5.645-5.910-5.7A5.213,5.213,0,0,0,971.3-84.1v5.214a2.387,2.387,0,0,1-2.4,2.440,2.356,2.356,0,0,1-2.389-2.441" transform="translate(-651.569 166.605)" fill="#7ad400" fill-rule="evenodd"/></g></svg>
+</div><div><b>Mi Energía EPM</b><small>Asistente con IA · cuenta verificada</small></div></div>
+      <div class="wa-body" id="waBody" aria-live="polite" aria-label="Conversación con el asistente"></div>
+      <div class="wa-q" id="waQ"></div>
+      <div class="wa-in" id="waIn"><input id="waTxt" placeholder="Pregúntame: ¿por qué subió mi factura?"><button id="waMic" title="Dictar">🎙️</button><button id="waVoice" data-on="0" title="Leer en voz alta">🔈</button><button id="waSend">➤</button></div>
+    </div></div>
 <div class="toast" id="toast"></div>
-<div id="jury" class="jury hidden" role="dialog" aria-modal="true" aria-labelledby="juryT"><div class="jbox"><button class="jx" onclick="closeJury()" aria-label="Cerrar">✕</button><h2 id="juryT">🧭 Mapa para el jurado</h2><p class="muted" style="margin:0 0 12px">Dónde está cada módulo y cada entregable del reto. Los botones abren la vista correspondiente.</p><div id="juryBody"></div></div></div>
+</div>
 <a href="#main" class="skip">Saltar al contenido</a>
 <div class="proto">Prototipo de concepto para la <b>Hackatón Innóvate Grupo EPM 2026</b>. No es un servicio oficial de EPM.</div>
 <header>
   <div class="logo"><svg class="epmlogo" xmlns="http://www.w3.org/2000/svg" width="94" height="41.578" viewBox="0 0 94 41.578"><g transform="translate(-250 -63.932)"><path d="M912.259-76.025A7.022,7.022,0,0,1,905.2-83.1a7.013,7.013,0,0,1,7.061-7.017A7.16,7.16,0,0,1,919.45-83.1,7.17,7.17,0,0,1,912.259-76.025Zm-.06-18.354a11.288,11.288,0,0,0-11.3,10.827v20.063a2.391,2.391,0,0,0,2.392,2.392,2.349,2.349,0,0,0,2.375-2.418v-10.91a11.535,11.535,0,0,0,6.426,2.284,11.17,11.17,0,0,0,11.454-11.022A11.126,11.126,0,0,0,912.2-94.379Z" transform="translate(-626.667 166.606)" fill="#007934" fill-rule="evenodd"/><path d="M857.53-80.345a6.9,6.9,0,0,0,6.227,4.179,8.207,8.207,0,0,0,4.806-1.434c2.449-1.7,4.516,1.379,2.657,2.946a12.373,12.373,0,0,1-7.548,2.515,10.933,10.933,0,0,1-10.787-11.184,11.107,11.107,0,0,1,10.81-11.056,10.689,10.689,0,0,1,9.508,5.4c1.583,2.809,2.025,7.164-2.175,7.182H858.286c-1.2,0-.961.851-.756,1.456m6.316-10.133A7.007,7.007,0,0,0,857.7-86.77a.811.811,0,0,0,.792,1.22h10.668c.71,0,.834-.724.5-1.362A6.490,6.490,0,0,0,863.846-90.478Z" transform="translate(-602.885 166.608)" fill="#007934" fill-rule="evenodd"/><path d="M1023.084-106.665a3.771,3.771,0,0,0,3.773,3.772,3.771,3.771,0,0,0,3.771-3.772,3.771,3.771,0,0,0-3.771-3.771,3.772,3.772,0,0,0-3.773,3.771m-.378,0a4.145,4.145,0,0,1,4.146-4.144A4.144,4.144,0,0,1,1031-106.67a4.146,4.146,0,0,1-4.144,4.146A4.147,4.147,0,0,1,1022.706-106.67Z" transform="translate(-686.996 174.746)" fill="#007934" fill-rule="evenodd"/><path d="M1028.025-102.565h.559v-1.811h.619l1.046,1.811h.7l-1.164-1.874a1.1,1.1,0,0,0,1.007-1.085c0-.517-.267-1.15-1.316-1.150h-1.447Zm.559-3.621h.731c.44,0,.881.1.881.662s-.441.66-.881.66h-.731Z" transform="translate(-689.63 172.696)" fill="#007934" fill-rule="evenodd"/><path d="M966.514-78.892V-84.1a5.208,5.208,0,0,0-5.207-5.212A5.209,5.209,0,0,0,956.1-84.1v5.2a2.461,2.461,0,0,1-2.46,2.452,2.414,2.414,0,0,1-2.453-2.452l.024-4.834c0-7.166,5.292-10.64,10.053-10.64a9.589,9.589,0,0,1,7.643,3.652,9.845,9.845,0,0,1,7.660-3.650c5.978,0,10.424,5.148,10.657,11.112.209,5.351-1.940,14.282-13.362,18.755a2.427,2.427,0,0,1-3.191-2.441,2.549,2.549,0,0,1,1.991-2.354,13.294,13.294,0,0,0,9.940-14.310c-.481-3.262-2.407-5.645-5.910-5.7A5.213,5.213,0,0,0,971.3-84.1v5.214a2.387,2.387,0,0,1-2.4,2.440,2.356,2.356,0,0,1-2.389-2.441" transform="translate(-651.569 166.605)" fill="#7ad400" fill-rule="evenodd"/></g></svg>
 <div class="sep"></div><div><span class="pn">Mi Energía</span><small>Índice de Comportamiento Energético (ICE)</small></div></div>
   <button class="a11y-btn" id="a11yBtn" aria-expanded="false" aria-controls="a11y" onclick="const p=document.getElementById('a11y');p.classList.toggle('hidden');this.setAttribute('aria-expanded',!p.classList.contains('hidden'))">♿ Accesibilidad</button>
-  <button class="juryb" onclick="openJury()" aria-haspopup="dialog">🧭 Para el jurado</button>
   <div class="rolechip"><span id="roleTxt"></span><button onclick="document.getElementById('login').classList.remove('hidden');lgCount()">Cambiar perfil</button></div>
   <nav id="nav" aria-label="Secciones">
     <button data-v="inicio" class="on">🌐 Gemelo digital</button>
     <button data-v="hogar">🏠 Mi hogar</button>
     <button data-v="factura">🧾 Mi factura</button>
-    <button data-v="pantalla">📟 Pantalla</button>
-    <button data-v="wa">🤖 Asistente</button>
+    <button data-v="pantalla">📟 Pantalla del hogar</button>
     <button data-v="casa">🏡 Mi casa 3D</button>
     <button data-v="sem">🚦 Semáforo</button>
     <button data-v="huella">🌎 Mi huella</button>
     <button data-v="nino">☀️ Simulador El Niño</button>
     
-    <button data-v="metas">🌱 Mis metas</button>
+    <button data-v="metas">🌱 Metas y reto</button>
     <button data-v="reto">🏆 Reto de barrio</button>
     <button data-v="campanas">🚀 Campañas</button>
-    <button data-v="epm">📊 Vista EPM · El Niño</button>
+    <button data-v="epm">📊 Tabla ICE</button>
     <button data-v="grupo">🔗 Grupo EPM</button>
     <button data-v="empresa">🏭 Mi empresa</button>
   </nav>
@@ -311,26 +313,7 @@ html.rm *,html.rm *::before{animation:none!important;transition:none!important}
 </section>
 
 <!-- ===== WHATSAPP ===== -->
-<section id="v-wa" class="hidden">
-  <div class="grid">
-    <div class="c5" style="grid-column:span 5"><div class="phone"><div class="screen">
-      <div class="wa-top"><div class="av"><svg xmlns="http://www.w3.org/2000/svg" width="94" height="41.578" viewBox="0 0 94 41.578"><g transform="translate(-250 -63.932)"><path d="M912.259-76.025A7.022,7.022,0,0,1,905.2-83.1a7.013,7.013,0,0,1,7.061-7.017A7.16,7.16,0,0,1,919.45-83.1,7.17,7.17,0,0,1,912.259-76.025Zm-.06-18.354a11.288,11.288,0,0,0-11.3,10.827v20.063a2.391,2.391,0,0,0,2.392,2.392,2.349,2.349,0,0,0,2.375-2.418v-10.91a11.535,11.535,0,0,0,6.426,2.284,11.17,11.17,0,0,0,11.454-11.022A11.126,11.126,0,0,0,912.2-94.379Z" transform="translate(-626.667 166.606)" fill="#007934" fill-rule="evenodd"/><path d="M857.53-80.345a6.9,6.9,0,0,0,6.227,4.179,8.207,8.207,0,0,0,4.806-1.434c2.449-1.7,4.516,1.379,2.657,2.946a12.373,12.373,0,0,1-7.548,2.515,10.933,10.933,0,0,1-10.787-11.184,11.107,11.107,0,0,1,10.81-11.056,10.689,10.689,0,0,1,9.508,5.4c1.583,2.809,2.025,7.164-2.175,7.182H858.286c-1.2,0-.961.851-.756,1.456m6.316-10.133A7.007,7.007,0,0,0,857.7-86.77a.811.811,0,0,0,.792,1.22h10.668c.71,0,.834-.724.5-1.362A6.490,6.490,0,0,0,863.846-90.478Z" transform="translate(-602.885 166.608)" fill="#007934" fill-rule="evenodd"/><path d="M1023.084-106.665a3.771,3.771,0,0,0,3.773,3.772,3.771,3.771,0,0,0,3.771-3.772,3.771,3.771,0,0,0-3.771-3.771,3.772,3.772,0,0,0-3.773,3.771m-.378,0a4.145,4.145,0,0,1,4.146-4.144A4.144,4.144,0,0,1,1031-106.67a4.146,4.146,0,0,1-4.144,4.146A4.147,4.147,0,0,1,1022.706-106.67Z" transform="translate(-686.996 174.746)" fill="#007934" fill-rule="evenodd"/><path d="M1028.025-102.565h.559v-1.811h.619l1.046,1.811h.7l-1.164-1.874a1.1,1.1,0,0,0,1.007-1.085c0-.517-.267-1.15-1.316-1.150h-1.447Zm.559-3.621h.731c.44,0,.881.1.881.662s-.441.66-.881.66h-.731Z" transform="translate(-689.63 172.696)" fill="#007934" fill-rule="evenodd"/><path d="M966.514-78.892V-84.1a5.208,5.208,0,0,0-5.207-5.212A5.209,5.209,0,0,0,956.1-84.1v5.2a2.461,2.461,0,0,1-2.46,2.452,2.414,2.414,0,0,1-2.453-2.452l.024-4.834c0-7.166,5.292-10.64,10.053-10.64a9.589,9.589,0,0,1,7.643,3.652,9.845,9.845,0,0,1,7.660-3.650c5.978,0,10.424,5.148,10.657,11.112.209,5.351-1.940,14.282-13.362,18.755a2.427,2.427,0,0,1-3.191-2.441,2.549,2.549,0,0,1,1.991-2.354,13.294,13.294,0,0,0,9.940-14.310c-.481-3.262-2.407-5.645-5.910-5.7A5.213,5.213,0,0,0,971.3-84.1v5.214a2.387,2.387,0,0,1-2.4,2.440,2.356,2.356,0,0,1-2.389-2.441" transform="translate(-651.569 166.605)" fill="#7ad400" fill-rule="evenodd"/></g></svg>
-</div><div><b>Mi Energía EPM</b><small>Asistente con IA · cuenta verificada</small></div></div>
-      <div class="wa-body" id="waBody" aria-live="polite" aria-label="Conversación con el asistente"></div>
-      <div class="wa-q" id="waQ"></div>
-      <div class="wa-in" id="waIn"><input id="waTxt" placeholder="Pregúntame: ¿por qué subió mi factura?"><button id="waMic" title="Dictar">🎙️</button><button id="waVoice" data-on="0" title="Leer en voz alta">🔈</button><button id="waSend">➤</button></div>
-    </div></div></div>
-    <div class="card c7 tech">
-      <h3>Fase 1 · Asistente por WhatsApp para todos los hogares</h3>
-      <p class="hint">Sin instalar nada, usa el medidor inteligente que el hogar ya tiene</p>
-      <div class="rec"><div class="ico">📅</div><div><b>Lunes: tu ICE de la semana</b><p>Puntaje, perfil y un solo consejo con su ahorro en pesos.</p></div></div>
-      <div class="rec"><div class="ico">🔔</div><div><b>5:30 p. m.: aviso de hora punta</b><p>Solo a los hogares con una carga movible alta en 6-9 p. m. En El Niño se convierte en la "Hora Verde".</p></div></div>
-      <div class="rec"><div class="ico">🧾</div><div><b>3 días antes del vencimiento: tu factura</b><p>Valor, comparación con el mes anterior y botón de pago por PSE (el 100% de los pagos del dataset fueron por PSE). Frecuencia mayor si P(mora) es alta.</p></div></div>
-      <div class="rec"><div class="ico">🛒</div><div><b>Ofertas a la medida</b><p>Los 3 productos del portafolio del hogar, con kWh y pesos de ahorro, y la opción de pedirlos desde el chat.</p></div></div>
-      <p class="muted" style="margin-top:10px">Tecnología: WhatsApp Business API + motor ICE (este notebook) que se ejecuta cada noche sobre la lectura horaria del medidor.</p>
-    </div>
-  </div>
-</section>
+
 
 <!-- ===== SEMÁFORO ===== -->
 <section id="v-sem" class="hidden">
@@ -378,7 +361,7 @@ html.rm *,html.rm *::before{animation:none!important;transition:none!important}
     <div class="card c5 tech"><h3>Día típico (kWh por hora)</h3><p class="hint">La franja naranja es la hora punta</p><svg id="hourly" viewBox="0 0 460 230" width="100%"></svg>
       <div class="legend"><span><i style="background:var(--brand)"></i>Hoy</span><span id="lgShift" class="hidden"><i style="background:var(--peak)"></i>Moviendo 30% de la punta</span></div></div>
     <div class="card c7"><h3>Portafolio sugerido</h3><p class="hint">Hasta 3 productos por hogar, justificados con datos, con ahorro mensual</p><div id="recs"></div></div>
-    <div class="card c5"><h3>Facturas</h3><p class="hint">Últimos periodos y estado de pago</p><div id="payRow" class="hidden" style="margin-bottom:10px"><button class="paybtn" onclick="toast('🔒 Te llevaríamos a PSE para pagar de forma segura (simulación)')">Pagar por PSE</button></div><table><thead><tr><th>Periodo</th><th class="num">kWh</th><th class="num">Valor</th><th>Estado</th></tr></thead><tbody id="bills"></tbody></table></div>
+    <div class="card c5"><h3>Facturas</h3><p class="hint">Últimos periodos y estado de pago</p><div id="payRow" class="hidden" style="margin-bottom:10px"><button class="paybtn" onclick="show('factura')">Pagar o ver opciones</button></div><table><thead><tr><th>Periodo</th><th class="num">kWh</th><th class="num">Valor</th><th>Estado</th></tr></thead><tbody id="bills"></tbody></table></div>
   </div>
 </section>
 
@@ -808,7 +791,7 @@ function renderTwinPick(){
   document.getElementById('twPick').innerHTML=`<div style="display:flex;align-items:center;gap:12px;margin-bottom:10px"><div style="font-size:40px;font-weight:800;color:var(--brand)">${h.ICE}</div><div><b>${id}</b><br>${badge(NIVEL[h.perfil][1]+' '+h.perfil,NIVEL[h.perfil][0])} ${badge(h.segmento,SEG[h.segmento])}</div></div>
   <div>Patrón: <b>${h.patron}</b> · ${fmt(h.kwh_mes)} kWh/mes · ${fmt(h.pct_punta*100)}% en punta</div>
   <div style="margin-top:8px">Producto 1: <b>${icoFor(h.portafolio[0].producto)} ${h.portafolio[0].producto}</b><br><span class="muted">−${fmt(h.portafolio[0].kwh_mes)} kWh · ${cop(h.portafolio[0].cop_mes)}/mes</span></div>
-  <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="tbtn" style="color:var(--brand);border-color:var(--brand)" onclick="show('wa')">💬 Ver su WhatsApp</button><button class="tbtn" style="color:var(--brand);border-color:var(--brand)" onclick="show('hogar')">🏠 Ver ficha</button></div>`;
+  <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="tbtn" style="color:var(--brand);border-color:var(--brand)" onclick="toggleChat(true)">💬 Ver su asistente</button><button class="tbtn" style="color:var(--brand);border-color:var(--brand)" onclick="show('hogar')">🏠 Ver ficha</button></div>`;
 }
 function renderTwin(){
   if(document.getElementById('v-inicio').classList.contains('hidden'))return;
@@ -859,11 +842,11 @@ function renderGrupo(){
 }
 
 // ===== PERFILES =====
-const ROLES={user:{views:['hogar','factura','pantalla','wa','casa','huella','sem','metas','reto'],home:'hogar',label:'👤 Cliente'},epm:{views:['inicio','nino','epm','campanas','hogar','grupo'],home:'inicio',label:'🏢 EPM'},biz:{views:['empresa'],home:'empresa',label:'🏭 Empresa'}};
+const ROLES={user:{views:['hogar','factura','casa','pantalla','huella','metas'],home:'hogar',label:'👤 Cliente'},epm:{views:['inicio','nino','epm','campanas','hogar','grupo'],home:'inicio',label:'🏢 EPM'},biz:{views:['empresa'],home:'empresa',label:'🏭 Empresa'}};
 let role=null;
 function toast(t){const e=document.getElementById('toast');e.innerHTML=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),3200)}
 function enter(r){
-  role=r;document.getElementById('login').classList.add('hidden');
+  role=r;document.getElementById('chatFab').classList.toggle('hidden',r!=='user');document.getElementById('chatPop').classList.add('hidden');document.getElementById('login').classList.add('hidden');
   if(r==='user'){st.h=document.getElementById('lgHome').value;sel.value=st.h}
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('hidden',!ROLES[r].views.includes(b.dataset.v)));
   const hb=document.querySelector('#nav button[data-v="hogar"]');hb.textContent=r==='user'?'🏠 Mi hogar':'🗂️ Ficha cliente';
@@ -1072,7 +1055,7 @@ const EXPLAIN={
  casa:['🏡','<b>Tu casa por dentro.</b> Mueve la hora y mira qué aparato gasta más. El rojo gasta mucho; el verde, poco. Es una estimación hecha con tu medidor.'],
  sem:['🚦','<b>Tu semáforo.</b> Verde: puedes usar energía tranquilo. Amarillo: estás gastando más de lo normal. Rojo: es la hora más cara, espera si puedes.'],
  huella:['🌎','<b>Tu huella.</b> Cuánto contamina la energía que usas y qué hacer para bajarla. Cada vez que ahorras, crece un árbol en el bosque de tu barrio.'],
- metas:['🌱','<b>Tus metas.</b> Marca lo que ya haces. Cada acción suma puntos y cuida el agua de los embalses.'],
+ metas:['🌱','<b>Tus metas y el reto.</b> Marca lo que ya haces, mira tu meta del mes y compite con tu barrio. Ganas puntos por mejorar frente a ti mismo.'],
  reto:['🏆','<b>El reto.</b> Ganas puntos por mejorar frente a ti mismo, no por gastar poco. Los puntos se vuelven descuento en tu factura.'],
  empresa:['🏭','<b>Para empresas.</b> La misma nota de energía, pensada para negocios: dónde se pierde dinero, qué hacer primero y cuánto puede ganar la empresa ayudando al sistema en la hora punta.']};
 let curView='inicio';
@@ -1215,16 +1198,9 @@ function lgCount(){const T=[[19.8,1],[9.2,1],[2260,0]];['lgS1','lgS2','lgS3'].fo
 document.querySelectorAll('.lg-tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.lg-tabs button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});document.querySelectorAll('.lg-pane').forEach(p=>p.classList.toggle('hidden',p.dataset.p!==b.dataset.r))});
 
 
-// ===== MAPA PARA EL JURADO =====
-const GH='https://github.com/yrestrepoa/mi-energia-ice-epm/blob/main/';
-const JM=[['Perfiles de consumo (no supervisado)','K-Means sobre forma y nivel de la curva; nivel Eficiente a Extremo','epm','Tabla ICE'],['Salud de pago (supervisado)','Regresión logística, validación agrupada por hogar, AUC con intervalo','epm','Ver robustez'],['ICE 0-100','5 subíndices interpretables con pesos justificados y análisis de sensibilidad','hogar','Ficha de un hogar'],['Portafolio sugerido','Hasta 3 productos por hogar en kWh y pesos, con servicios reales de EPM','hogar','Ver portafolio'],['Estrategia El Niño','Plan por hogar, escenarios y aporte agregado en MW, GWh y m³','nino','Simulador'],['NILM (opcional)','Señales de nevera o motor, carga base, ducha y solar; casa 3D','casa','Casa 3D']];
-const JE=[['Video pitch de 3 minutos','Enlace de YouTube en la entrega',null],['Tabla ICE con subíndices y segmento','resultados/tabla_ice.csv',GH+'resultados/tabla_ice.csv'],['Ficha de cliente cuantificada','resultados/fichas_clientes.csv',GH+'resultados/fichas_clientes.csv'],['Impacto El Niño (MW, GWh, clientes en riesgo)','Vista EPM y simulador, con escenarios','nino'],['Notebook ETL, variables, modelo y scoring','notebook/ICE_EPM.ipynb',GH+'notebook/ICE_EPM.ipynb'],['Dashboard para el pitch','Esta plataforma',null]];
-window.openJury=()=>{const row=(n,[t,d,v,l])=>`<div class="jrow"><span class="n">${n}</span><div><b>${t}</b>${d}</div>${v?(String(v).startsWith('http')?`<a href="${v}" target="_blank" rel="noopener">Abrir ↗</a>`:`<button onclick="jumpTo('${v}')">${l||'Ver'}</button>`):''}</div>`;
-  document.getElementById('juryBody').innerHTML=`<div class="jcols"><div><h3>Módulos del reto</h3>${JM.map((m,i)=>row(i+1,m)).join('')}</div><div><h3>Entregables</h3>${JE.map((e,i)=>row(i+1,[e[0],e[1],e[2],'Ver'])).join('')}<p class="muted" style="font-size:12.5px;margin-top:10px">Código: <a href="https://github.com/yrestrepoa/mi-energia-ice-epm" target="_blank" rel="noopener">github.com/yrestrepoa/mi-energia-ice-epm ↗</a></p></div></div>`;
-  const j=document.getElementById('jury');j.classList.remove('hidden');j.querySelector('.jx').focus()};
-window.closeJury=()=>document.getElementById('jury').classList.add('hidden');
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeJury()});
-window.jumpTo=v=>{closeJury();const r=['hogar','casa'].includes(v)&&role==='user'?'user':(ROLES.epm.views.includes(v)?'epm':'user');if(role!==r||document.getElementById('login').offsetParent!==null)enter(r);show(v);if(v==='epm')setTimeout(()=>document.getElementById('robCard').scrollIntoView({behavior:'smooth'}),200)};
+
+// ===== ASISTENTE FLOTANTE =====
+window.toggleChat=(open)=>{const p=document.getElementById('chatPop'),f=document.getElementById('chatFab');const o=open??p.classList.contains('hidden');p.classList.toggle('hidden',!o);f.setAttribute('aria-expanded',o);f.classList.toggle('hidden',role!=='user'&&!o);if(o)setTimeout(()=>document.getElementById('waTxt').focus(),50)};
 // ===== ROBUSTEZ DEL ICE =====
 function renderRob(){const c=document.getElementById('robCard');if(!c||!D.robustez)return;const R=D.robustez,v=R.corr.vars,i=v.indexOf('ICE');
   const NAMES={sub_eficiencia:'Subíndice eficiencia',sub_punta:'Subíndice punta',sub_pago:'Subíndice pago',sub_calidad:'Subíndice calidad',sub_estabilidad:'Subíndice estabilidad',kwh_mes:'Consumo kWh/mes',pct_punta:'% en hora punta',facturas_pendientes:'Facturas pendientes',mora_real:'Mora real (historial)'};
@@ -1285,7 +1261,7 @@ function renderWater(){const c=document.getElementById('waterCard');if(!c)return
 function labelSvgs(){document.querySelectorAll('main svg:not([role])').forEach(sv=>{sv.setAttribute('role','img');const t=sv.closest('.card,.twin')?.querySelector('h3,h1');sv.setAttribute('aria-label',t?t.textContent:'Gráfico')})}
 // ===== navegación =====
 function renderAll(){renderWA();renderSem();renderHogar();renderReto();renderEpm();renderGrupo();renderTwin();renderMetas();renderCampanas();renderNino();renderCasa();renderHuella();renderUserBanner();renderEmpresa();renderClim();renderShield();renderDR();renderWater();renderCreg();renderFactura();renderFxEpm();renderIhd();renderRob();renderEsc();labelSvgs()}
-function show(v){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));['inicio','factura','pantalla','wa','sem','hogar','metas','reto','epm','grupo','campanas','nino','casa','huella','empresa'].forEach(x=>document.getElementById('v-'+x).classList.toggle('hidden',x!==v));document.getElementById('hhBar').classList.toggle('hidden',['epm','inicio','grupo','campanas','nino','empresa'].includes(v));document.querySelectorAll('#nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));renderExplain(v);if(a11y.auto)setTimeout(readScreen,300);window.scrollTo(0,0);renderAll()}
+function show(v){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));['inicio','factura','pantalla','sem','hogar','metas','reto','epm','grupo','campanas','nino','casa','huella','empresa'].forEach(x=>document.getElementById('v-'+x).classList.toggle('hidden',!(x===v||(v==='metas'&&x==='reto'&&role==='user'))));document.getElementById('hhBar').classList.toggle('hidden',['epm','inicio','grupo','campanas','nino','empresa'].includes(v));document.querySelectorAll('#nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));renderExplain(v);if(a11y.auto)setTimeout(readScreen,300);window.scrollTo(0,0);renderAll()}
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 sel.onchange=()=>{st.h=sel.value;renderAll()};document.getElementById('bz').onchange=renderEmpresa;buildA11y();applyA11y();
 document.getElementById('ninoBtn').onclick=e=>{st.nino=!st.nino;e.currentTarget.classList.toggle('on',st.nino);renderAll()};
