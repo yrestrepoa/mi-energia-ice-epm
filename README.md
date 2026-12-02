@@ -11,7 +11,7 @@ Un mismo motor, el **ICE (0-100)**, calculado cada noche con la lectura horaria 
 | 3 | 🏆 **Reto de barrio "Horas Verdes"**: puntos por % de mejora, canjeables por descuento | Activado durante El Niño |
 
 ## Contenido
-- `index.html`: demo interactivo (WhatsApp, semáforo, ficha del hogar, reto de barrio y vista EPM). Es un solo archivo estático: ábrelo en el navegador o despliégalo en Vercel o Netlify.
+- `index.html`: plataforma interactiva con el gemelo digital energético, WhatsApp, semáforo, ficha del hogar, reto de barrio, vista EPM ante El Niño y vista transversal del Grupo EPM (energía, agua y gas). Es un solo archivo estático: ábrelo en el navegador o despliégalo en Vercel o Netlify.
 - `notebook/ICE_EPM.ipynb`: ETL → variables → perfiles (K-Means) → salud de pago (regresión logística) → ICE → señales NILM → portafolio → estrategia ante El Niño.
 - `resultados/`: `tabla_ice.csv`, `fichas_clientes.csv` e `ice_data.json` (los usa el demo).
 - `app/`: plantilla del demo y `build.py` para regenerarlo.
@@ -33,3 +33,5 @@ Un mismo motor, el **ICE (0-100)**, calculado cada noche con la lectura horaria 
 
 ## Impacto estimado ante El Niño
 Con 25% de adopción sobre 1.000.000 de clientes residenciales: **19,8 MW** evitados en punta, **17,9 GWh** ahorrados en 6 meses y **2.260 t de CO₂** evitadas. Los supuestos son editables en la sección 8 del notebook.
+
+> Prototipo de concepto para la Hackatón Innóvate Grupo EPM 2026. No es un servicio oficial de EPM. Marca, colores y logo de EPM usados solo para la propuesta al reto.
