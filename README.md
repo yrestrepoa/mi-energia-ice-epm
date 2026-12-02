@@ -1,0 +1,35 @@
+# Mi Energía · Índice de Comportamiento Energético (ICE)
+Propuesta para la **Hackatón Innóvate Grupo EPM 2026**: inteligencia energética del hogar para mitigar el fenómeno de El Niño.
+
+## La idea
+Un mismo motor, el **ICE (0-100)**, calculado cada noche con la lectura horaria del medidor inteligente, que llega a los hogares por tres canales en fases:
+
+| Fase | Canal | Para quién |
+|---|---|---|
+| 1 | 💬 Asistente por **WhatsApp**: ICE semanal, alerta de hora punta, factura con pago PSE y ofertas a la medida | Todos los hogares |
+| 2 | 🚦 **Semáforo** LED junto a la nevera que cambia de color en hora punta | Hogares Críticos y En riesgo |
+| 3 | 🏆 **Reto de barrio "Horas Verdes"**: puntos por % de mejora, canjeables por descuento | Activado durante El Niño |
+
+## Contenido
+- `index.html`: demo interactivo (WhatsApp, semáforo, ficha del hogar, reto de barrio y vista EPM). Es un solo archivo estático: ábrelo en el navegador o despliégalo en Vercel o Netlify.
+- `notebook/ICE_EPM.ipynb`: ETL → variables → perfiles (K-Means) → salud de pago (regresión logística) → ICE → señales NILM → portafolio → estrategia ante El Niño.
+- `resultados/`: `tabla_ice.csv`, `fichas_clientes.csv` e `ice_data.json` (los usa el demo).
+- `app/`: plantilla del demo y `build.py` para regenerarlo.
+
+## Cómo reproducir
+1. Copia los CSV del reto en `data/` (`consumos.csv`, `facturas.csv`, `cuentas.csv`, `dias_mora.csv`, `fecha_pago.csv`). No se versionan.
+2. `pip install -r requirements.txt`
+3. Ejecuta `notebook/ICE_EPM.ipynb`.
+4. `python app/build.py` para actualizar el demo.
+
+## ICE
+| Subíndice | Peso |
+|---|---|
+| Eficiencia (kWh frente a subsistencia) | 30% |
+| Flexibilidad en hora punta (6-9 p. m.) | 25% |
+| Salud de pago (1 − P(mora)) | 20% |
+| Calidad de carga (reactiva y carga base nocturna) | 15% |
+| Estabilidad y tendencia | 10% |
+
+## Impacto estimado ante El Niño
+Con 25% de adopción sobre 1.000.000 de clientes residenciales: **19,8 MW** evitados en punta, **17,9 GWh** ahorrados en 6 meses y **2.260 t de CO₂** evitadas. Los supuestos son editables en la sección 8 del notebook.
