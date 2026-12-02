@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mi Energía · ICE del Hogar (concepto Hackatón Innóvate Grupo EPM)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f6f6;--surface:#fff;--ink:#202020;--ink2:#666;--line:#e4e6e4;--brand:#007934;--brand2:#7ad400;--deep:#0d562d;--soft:#e8f4ec;
 --peak:#f47230;--good:#007934;--warn:#b07800;--serious:#d9581a;--crit:#c62828;--r:14px}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+body{margin:0;font-family:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
 header{background:#fff;color:var(--ink);padding:12px 26px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-bottom:4px solid var(--brand);position:sticky;top:0;z-index:5}
 .epmlogo{height:38px;width:auto}
 .proto{background:var(--deep);color:#d8f5b0;font-size:12px;text-align:center;padding:5px 10px}
@@ -320,6 +320,7 @@ html.rm *,html.rm *::before{animation:none!important;transition:none!important}
   <div class="grid">
     <div class="card c7"><h3>Mis acciones verdes 🌱</h3><p class="hint">Marca lo que ya haces en casa. Cada acción suma puntos al reto y sube tu subíndice de estabilidad.</p>
       <div id="acts"></div><div class="prog"><div id="actProg"></div></div><div class="muted" id="actTxt"></div></div>
+    <div class="card c12" id="cregCard"></div>
     <div class="card c12 water" id="waterCard"></div>
     <div class="card c5"><h3>Mi meta del mes</h3><p class="hint">Calculada con tu propio consumo, no con el de otros hogares</p>
       <div id="goal"></div></div>
@@ -430,7 +431,7 @@ html.rm *,html.rm *::before{animation:none!important;transition:none!important}
       <div class="kpi c6"><div class="l">Pico de demanda</div><div class="v" id="bzKw"></div><div class="d">kW</div></div>
       <div class="kpi c6"><div class="l">Penalización reactiva</div><div class="v" id="bzReac"></div><div class="d">al mes</div></div></div></div>
     <div class="card c7"><h3>Día típico de la empresa (kW)</h3><p class="hint">La franja naranja es la hora punta. La gris, cuando la empresa está cerrada.</p><svg id="bzCurve" viewBox="0 0 640 230" width="100%" role="img" aria-label="Curva de demanda horaria de la empresa"></svg></div>
-    <div class="card c5"><h3>Oportunidades</h3><p class="hint">Priorizadas por ahorro mensual</p><div id="bzRecs"></div></div>
+    <div class="card c5"><h3>Oportunidades</h3><p class="hint">Priorizadas por ahorro mensual, con servicios reales de EPM para empresas</p><div id="bzRecs"></div><p class="muted" style="font-size:12px;margin:8px 0 0">♻️ Además: <b>Certificado RECs</b> (energía 100% renovable para reportes de sostenibilidad), <b>Movilidad eléctrica</b> y <b>Gas natural vehicular</b> para flotas. Meta CREG 101 120: el exceso comercial e industrial se cobra con factor 1,7. Fuente: epm.com.co.</p></div>
     <div class="card c12 dr" style="margin-top:0"><div class="shape">⚡</div><div><b>Programa de respuesta de demanda empresarial</b><p class="muted" style="margin:3px 0 0" id="bzDr"></p></div>
       <label class="switch"><input type="checkbox" id="bzDrOn" aria-label="Inscribir la empresa en respuesta de demanda"><span></span></label></div>
   </div>
@@ -850,6 +851,9 @@ function lastBills(h){const f=h.facturas.filter(x=>x.estado!=='Cancelada');retur
 function answer(q){
   const h=H[st.h],t=q.toLowerCase(),[last,prev]=lastBills(h),pend=h.facturas.filter(x=>x.estado==='Pendiente').length;
   const peakHr=h.curva.indexOf(Math.max(...h.curva));
+  if(/meta|creg|incentivo|exceso|recargo/.test(t)){const m=h.mensual.slice(-13),hi=m.slice(0,-1),meta=hi.reduce((x,y)=>x+y[1],0)/Math.max(1,hi.length),r=m[m.length-1][1]/meta;
+    return `🎯 Tu meta (promedio de 12 meses) es *${fmt(meta)} kWh*. El último mes usaste ${fmt(r*100)}% de ella.\n${r<.9?'🟢 Estás en zona de ahorro: recibes incentivo.':r<=1.1?'🟡 Zona neutra: pagas tarifa normal.':'🔴 Pasaste el 110%: solo el exceso tiene cobro adicional.'}\nAsí lo define la Resolución CREG 101 120 de 2026.`}
+  if(/prepago|recarga/.test(t))return `💳 *Energía Prepago EPM*: el medidor se instala sin costo, pagas solo lo que recargas con la misma tarifa y subsidios, y si tienes deuda se financia a 0% de interés (10% de cada recarga la abona).`;
   if(/sub|aument|alta|cara|por qu/.test(t)){
     const d=prev?last.kwh-prev.kwh:0;
     return d>0?`📈 Tu última factura subió ${fmt(d,1)} kWh frente a la anterior (${fmt(prev.kwh,1)} → ${fmt(last.kwh,1)} kWh), unos ${cop(d*h.tarifa)} más.\nTu hora de mayor consumo es a las *${peakHr}:00* y el ${fmt(h.pct_punta*100)}% de tu energía cae entre 6 y 9 p. m.${h.senales.senal_motor||h.senales.senal_base_alta?'\n🧊 Además, tu medidor muestra consumo constante de madrugada: puede ser una nevera antigua.':''}`
@@ -995,7 +999,7 @@ function renderClim(){
 }
 // ===== ESCUDO TARIFARIO =====
 function shieldOffer(h){const pre=h.portafolio.find(p=>p.producto.startsWith('Energía Prepago'));
-  return h.p_mora>=.5?'Energía Prepago y acuerdo de pago sin intereses':h.kwh_mes>180?'Financiación de nevera eficiente en la factura':'Revisión de subsidio y plan de pagos'}
+  return h.p_mora>=.5?'Energía Prepago EPM: medidor sin costo de instalación, deuda financiada a 0% de interés (10% de cada recarga abona la deuda)':h.kwh_mes>180?'Financiación de nevera eficiente en la factura':'Revisión de subsidio y plan de pagos'}
 function renderShield(){
   const c=document.getElementById('shieldCard');if(!c)return;const P=INT[nInt],R=riskAt(P.alza),n=IDS.length;
   c.innerHTML=`<h3>🛡️ Escudo tarifario</h3><p class="hint">Antes de que suba la tarifa (+${P.alza}%), la plataforma ofrece ayuda automática a los hogares vulnerables, para que no caigan en mora.</p>
@@ -1014,6 +1018,16 @@ function renderDR(){
   document.getElementById('drChk').onchange=e=>{drOn[st.h]=e.target.checked;toast(e.target.checked?'🔌 Inscrito: EPM podrá pausar tu nevera 15 min en punta':'Enchufe inteligente desactivado');renderDR()};
 }
 const VPP=()=>IDS.reduce((s,i)=>s+Math.min(.12,Math.min(H[i].curva[2],H[i].curva[3],H[i].curva[4])*.6),0)/IDS.length;
+
+// ===== META CREG 101 120 de 2026 (fuente: epm.com.co/clientesyusuarios/resolucion-creg-101-120-2026) =====
+function renderCreg(){const c=document.getElementById('cregCard');if(!c)return;const h=H[st.h],m=h.mensual.slice(-13),hist=m.slice(0,-1),cur=m[m.length-1][1];
+  const meta=hist.reduce((a,b)=>a+b[1],0)/Math.max(1,hist.length),r=cur/meta,F=1.3,exc=Math.max(0,cur-meta*1.1),extra=exc*h.tarifa*(F-1);
+  const z=r<.9?['🟢','Zona de ahorro','Consumes menos del 90% de tu meta: recibes un incentivo.','#007934']:r<=1.1?['🟡','Zona neutra','Estás entre 90% y 110% de tu meta: pagas tu tarifa normal.','#b07800']:['🔴','Zona de exceso',`Pasaste el 110% de tu meta. Solo los ${fmt(exc)} kWh de más se cobran 1,3 veces: unos ${cop(extra)} extra.`,'#c62828'];
+  c.innerHTML=`<h3>🎯 Tu meta de consumo (Resolución CREG 101 120 de 2026)</h3><p class="hint">Durante El Niño, tu meta es tu promedio de los últimos 12 meses. Ahorrar tiene premio y solo el exceso tiene un cobro adicional.</p>
+  <div class="grid" style="gap:12px"><div class="kpi c3"><div class="l">Tu meta</div><div class="v">${fmt(meta)} kWh</div></div><div class="kpi c3"><div class="l">Último mes</div><div class="v">${fmt(cur)} kWh</div><div class="d">${fmt(r*100)}% de tu meta</div></div>
+  <div class="kpi c6" style="border-left:5px solid ${z[3]};padding-left:12px"><div class="l">${z[0]} ${z[1]}</div><div class="d" style="font-size:14px;color:var(--ink)">${z[2]}</div></div></div>
+  <p class="muted" style="font-size:12px;margin:8px 0 0">Factor sobre el exceso: 1,3 estratos 1 a 3 · 1,5 estratos 4 a 6 · 1,7 comercial e industrial. Cálculo de ejemplo con factor 1,3 (la muestra no trae estrato). Fuente: epm.com.co.</p>`}
+// ===== META DE AGUA CRA (fuente: epm.com.co/uso-responsable-agua-medida-cra) =====
 // ===== NEXO AGUA =====
 const L_KWH=510; // 1 kWh ≈ 0,51 m³ turbinados (1 m³ ≈ 1,96 kWh)
 // ===== EMPRESAS (sintético) =====
@@ -1035,10 +1049,11 @@ function renderEmpresa(){
   const s=document.getElementById('bzCurve');s.innerHTML='';const L=50,T=10,W=575,Hh=180,max=Math.max(...b.c)*1.15,bw=W/24;axisY(s,L,L+W,max,Hh,T);
   b.closed.forEach(h=>el('rect',{x:L+h*bw,y:T,width:bw,height:Hh,fill:'#f1f1f1'},s));el('rect',{x:L+18*bw,y:T,width:bw*3,height:Hh,fill:'#fde3d3'},s);
   b.c.forEach((v,i)=>{const hh=v/max*Hh;el('path',{d:bar(L+i*bw+2,T+Hh-hh,bw-4,T+Hh),fill:PEAK.includes(i)?'#f47230':'#007934'},s);const r2=el('rect',{x:L+i*bw,y:T,width:bw,height:Hh,fill:'transparent'},s);r2.onmousemove=e=>showTip(e,`<b>${i}:00</b> · ${fmt(v)} kW`);r2.onmouseleave=hideTip;if(i%3===0)el('text',{x:L+i*bw+bw/2,y:T+Hh+15,'text-anchor':'middle','font-size':11,fill:'#666'},s).textContent=i+'h'});
-  const recs=[{n:'Banco de condensadores (corregir energía reactiva)',cop:reacCop*.9,d:`Elimina la penalización por energía reactiva en exceso.`,i:'🔧'},
-    {n:'Apagado automático fuera de horario',cop:b.waste*.4*b.tar,d:`${fmt(b.waste)} kWh al mes se consumen con la empresa cerrada.`,i:'🌙'},
+  const recs=[{n:'Servicios técnicos especializados EPM: corrección de energía reactiva',cop:reacCop*.9,d:`Banco de condensadores para eliminar la penalización por reactiva en exceso.`,i:'🔧'},
+    {n:'Monitoreo en tiempo real EPM',cop:b.waste*.4*b.tar,d:`Detecta los ${fmt(b.waste)} kWh al mes que se consumen con la empresa cerrada y programa el apagado.`,i:'📡'},
     {n:'Mover procesos fuera de 6 a 9 p. m.',cop:b.kwh*b.pk*.3*b.tar*.15,d:`${fmt(b.pk*100)}% del consumo cae en la hora punta.`,i:'⏰'},
-    {n:'Solar en techo con EPM',cop:b.kwh*.25*b.tar*.8,d:'Genera en el día, cuando la empresa más consume.',i:'☀️'},
+    {n:b.kwh>40000?'Venta de energía solar EPM (PPA, sin inversión)':'Solución solar EPM en techo',cop:b.kwh*.25*b.tar*.8,d:b.kwh>40000?'EPM instala y opera; la empresa paga solo la energía que usa.':'Genera en el día, cuando la empresa más consume, y vende excedentes.',i:'☀️'},
+    {n:'Exención de la contribución (hasta 20%)',cop:b.sec==='Industria'?b.kwh*b.tar*.2:0,d:'Para usuarios industriales que cumplen requisitos: EPM acompaña el trámite.',i:'📄'},
     {n:'Motores eficientes y variadores de velocidad',cop:b.kwh*b.reac*.12*b.tar,d:'Menos pérdidas en motores y bombas.',i:'⚙️'}].sort((a,c)=>c.cop-a.cop).slice(0,4);
   document.getElementById('bzRecs').innerHTML=recs.map(r=>`<div class="rec"><div class="ico" aria-hidden="true">${r.i}</div><div><b>${r.n}</b><p>${r.d}</p></div><div class="save"><b style="color:var(--brand)">${cop(r.cop)}</b><br>al mes</div></div>`).join('');
   const kwDr=PEAK.reduce((s,i)=>s+b.c[i],0)/3*.15;
@@ -1047,10 +1062,10 @@ function renderEmpresa(){
 }
 
 function renderWater(){const c=document.getElementById('waterCard');if(!c)return;const h=H[st.h],l=h.kwh_mes*.08*L_KWH;
-  c.innerHTML=`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div class="shape" aria-hidden="true">💧</div><div style="flex:1;min-width:240px"><b>Meta de agua del mes: ahorra ${fmt(l)} litros del embalse</b><p class="muted" style="margin:3px 0 0">Cada kWh que no usas deja unos ${L_KWH} litros de agua en el embalse (supuesto: 1 m³ ≈ 1,96 kWh). Si bajas 8% tu consumo, equivale a ${fmt(l/150)} días del agua que usa una familia (150 litros por día).</p></div><div class="kpi"><div class="l">Litros por cada kWh</div><div class="v" style="color:#1d7fc4">${L_KWH}</div></div></div>`}
+  c.innerHTML=`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div class="shape" aria-hidden="true">💧</div><div style="flex:1;min-width:240px"><b>Meta de agua del mes: ahorra ${fmt(l)} litros del embalse</b><p class="muted" style="margin:3px 0 0">Cada kWh que no usas deja unos ${L_KWH} litros de agua en el embalse (supuesto: 1 m³ ≈ 1,96 kWh). Si bajas 8% tu consumo, equivale a ${fmt(l/150)} días del agua que usa una familia (150 litros por día).</p><p class="muted" style="margin:6px 0 0;font-size:12px">💧 Medida CRA de uso responsable del agua: consumo básico de 14 m³ al mes en el Valle de Aburrá y 13 m³ en Rionegro. Fuente: epm.com.co.</p></div><div class="kpi"><div class="l">Litros por cada kWh</div><div class="v" style="color:#1d7fc4">${L_KWH}</div></div></div>`}
 function labelSvgs(){document.querySelectorAll('main svg:not([role])').forEach(sv=>{sv.setAttribute('role','img');const t=sv.closest('.card,.twin')?.querySelector('h3,h1');sv.setAttribute('aria-label',t?t.textContent:'Gráfico')})}
 // ===== navegación =====
-function renderAll(){renderWA();renderSem();renderHogar();renderReto();renderEpm();renderGrupo();renderTwin();renderMetas();renderCampanas();renderNino();renderCasa();renderHuella();renderUserBanner();renderEmpresa();renderClim();renderShield();renderDR();renderWater();labelSvgs()}
+function renderAll(){renderWA();renderSem();renderHogar();renderReto();renderEpm();renderGrupo();renderTwin();renderMetas();renderCampanas();renderNino();renderCasa();renderHuella();renderUserBanner();renderEmpresa();renderClim();renderShield();renderDR();renderWater();renderCreg();labelSvgs()}
 function show(v){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));['inicio','wa','sem','hogar','metas','reto','epm','grupo','campanas','nino','casa','huella','empresa'].forEach(x=>document.getElementById('v-'+x).classList.toggle('hidden',x!==v));document.getElementById('hhBar').classList.toggle('hidden',['epm','inicio','grupo','campanas','nino','empresa'].includes(v));document.querySelectorAll('#nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));renderExplain(v);if(a11y.auto)setTimeout(readScreen,300);window.scrollTo(0,0);renderAll()}
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 sel.onchange=()=>{st.h=sel.value;renderAll()};document.getElementById('bz').onchange=renderEmpresa;buildA11y();applyA11y();
