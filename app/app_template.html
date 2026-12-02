@@ -98,7 +98,8 @@ input[type=range]{width:100%;accent-color:var(--brand)}
 #login{position:fixed;inset:0;z-index:20;color:#fff;overflow:auto;background:#03200f}
 #login .scene{position:fixed;inset:0;width:100%;height:100%}
 #login .lg-wrap{position:relative;min-height:100%;display:grid;grid-template-columns:1.2fr minmax(320px,420px);gap:40px;align-items:center;max-width:1240px;margin:0 auto;padding:40px 28px}
-@media(max-width:900px){#login .lg-wrap{grid-template-columns:1fr}}
+@media(max-width:900px){#login .lg-wrap{grid-template-columns:1fr;gap:20px;padding:20px 16px}#login h1{font-size:30px}#login p.sub{font-size:15px;margin-bottom:14px}.lg-stats{flex-wrap:nowrap;gap:8px}.lg-stats div{min-width:0;flex:1;padding:8px 10px}.lg-stats b{font-size:20px}.lg-stats span{font-size:11px}}
+@media(max-width:700px){nav{flex-wrap:nowrap;overflow-x:auto;border-radius:16px;margin-left:0;max-width:100%;scrollbar-width:none}nav button{white-space:nowrap;flex:none}}
 #login .lg-logo{background:#fff;border-radius:16px;padding:10px 16px;display:inline-flex;align-items:center;gap:12px;margin-bottom:22px}
 #login h1{font-size:44px;line-height:1.1;margin:0 0 12px;font-weight:700;text-shadow:0 2px 20px rgba(0,0,0,.4)}#login h1 span{color:#b6f24d}
 #login p.sub{opacity:.9;margin:0 0 22px;max-width:560px;font-size:17px}
@@ -141,6 +142,13 @@ html.rm .scene *{animation:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .chan{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.chan a,.chan div{display:block;border:1px solid var(--line);border-radius:12px;padding:12px;text-decoration:none;color:var(--ink);font-size:13px}.chan a:hover{border-color:var(--brand)}.chan b{display:block;font-size:14.5px;margin:4px 0 2px;color:var(--deep)}
 @media(max-width:900px){.chan{grid-template-columns:1fr 1fr}}
+.juryb{border:1px solid var(--brand);background:#fff;color:var(--deep);border-radius:999px;padding:7px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.jury{position:fixed;inset:0;z-index:30;background:rgba(3,32,15,.55);display:grid;place-items:center;padding:16px}.jury.hidden{display:none}
+.jbox{background:#fff;border-radius:20px;max-width:980px;width:100%;max-height:90vh;overflow:auto;padding:22px;position:relative}.jbox h2{margin:0 0 4px}
+.jx{position:absolute;right:14px;top:12px;border:0;background:#f1f4f2;border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer}
+.jcols{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.jcols{grid-template-columns:1fr}}
+.jrow{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}.jrow b{display:block}.jrow .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+.jrow button,.jrow a{margin-left:auto;flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px;font:inherit;font-size:12px;cursor:pointer;color:var(--deep);text-decoration:none;white-space:nowrap}
 .paybtn{border:0;background:var(--brand);color:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
 .fchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.fchips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font:inherit;font-size:12.5px;cursor:pointer}
 .fchips button.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
@@ -235,12 +243,14 @@ html.rm *,html.rm *::before{animation:none!important;transition:none!important}
  </div>
 </div>
 <div class="toast" id="toast"></div>
+<div id="jury" class="jury hidden" role="dialog" aria-modal="true" aria-labelledby="juryT"><div class="jbox"><button class="jx" onclick="closeJury()" aria-label="Cerrar">✕</button><h2 id="juryT">🧭 Mapa para el jurado</h2><p class="muted" style="margin:0 0 12px">Dónde está cada módulo y cada entregable del reto. Los botones abren la vista correspondiente.</p><div id="juryBody"></div></div></div>
 <a href="#main" class="skip">Saltar al contenido</a>
 <div class="proto">Prototipo de concepto para la <b>Hackatón Innóvate Grupo EPM 2026</b>. No es un servicio oficial de EPM.</div>
 <header>
   <div class="logo"><svg class="epmlogo" xmlns="http://www.w3.org/2000/svg" width="94" height="41.578" viewBox="0 0 94 41.578"><g transform="translate(-250 -63.932)"><path d="M912.259-76.025A7.022,7.022,0,0,1,905.2-83.1a7.013,7.013,0,0,1,7.061-7.017A7.16,7.16,0,0,1,919.45-83.1,7.17,7.17,0,0,1,912.259-76.025Zm-.06-18.354a11.288,11.288,0,0,0-11.3,10.827v20.063a2.391,2.391,0,0,0,2.392,2.392,2.349,2.349,0,0,0,2.375-2.418v-10.91a11.535,11.535,0,0,0,6.426,2.284,11.17,11.17,0,0,0,11.454-11.022A11.126,11.126,0,0,0,912.2-94.379Z" transform="translate(-626.667 166.606)" fill="#007934" fill-rule="evenodd"/><path d="M857.53-80.345a6.9,6.9,0,0,0,6.227,4.179,8.207,8.207,0,0,0,4.806-1.434c2.449-1.7,4.516,1.379,2.657,2.946a12.373,12.373,0,0,1-7.548,2.515,10.933,10.933,0,0,1-10.787-11.184,11.107,11.107,0,0,1,10.81-11.056,10.689,10.689,0,0,1,9.508,5.4c1.583,2.809,2.025,7.164-2.175,7.182H858.286c-1.2,0-.961.851-.756,1.456m6.316-10.133A7.007,7.007,0,0,0,857.7-86.77a.811.811,0,0,0,.792,1.22h10.668c.71,0,.834-.724.5-1.362A6.490,6.490,0,0,0,863.846-90.478Z" transform="translate(-602.885 166.608)" fill="#007934" fill-rule="evenodd"/><path d="M1023.084-106.665a3.771,3.771,0,0,0,3.773,3.772,3.771,3.771,0,0,0,3.771-3.772,3.771,3.771,0,0,0-3.771-3.771,3.772,3.772,0,0,0-3.773,3.771m-.378,0a4.145,4.145,0,0,1,4.146-4.144A4.144,4.144,0,0,1,1031-106.67a4.146,4.146,0,0,1-4.144,4.146A4.147,4.147,0,0,1,1022.706-106.67Z" transform="translate(-686.996 174.746)" fill="#007934" fill-rule="evenodd"/><path d="M1028.025-102.565h.559v-1.811h.619l1.046,1.811h.7l-1.164-1.874a1.1,1.1,0,0,0,1.007-1.085c0-.517-.267-1.15-1.316-1.150h-1.447Zm.559-3.621h.731c.44,0,.881.1.881.662s-.441.66-.881.66h-.731Z" transform="translate(-689.63 172.696)" fill="#007934" fill-rule="evenodd"/><path d="M966.514-78.892V-84.1a5.208,5.208,0,0,0-5.207-5.212A5.209,5.209,0,0,0,956.1-84.1v5.2a2.461,2.461,0,0,1-2.46,2.452,2.414,2.414,0,0,1-2.453-2.452l.024-4.834c0-7.166,5.292-10.64,10.053-10.64a9.589,9.589,0,0,1,7.643,3.652,9.845,9.845,0,0,1,7.660-3.650c5.978,0,10.424,5.148,10.657,11.112.209,5.351-1.940,14.282-13.362,18.755a2.427,2.427,0,0,1-3.191-2.441,2.549,2.549,0,0,1,1.991-2.354,13.294,13.294,0,0,0,9.940-14.310c-.481-3.262-2.407-5.645-5.910-5.7A5.213,5.213,0,0,0,971.3-84.1v5.214a2.387,2.387,0,0,1-2.4,2.440,2.356,2.356,0,0,1-2.389-2.441" transform="translate(-651.569 166.605)" fill="#7ad400" fill-rule="evenodd"/></g></svg>
 <div class="sep"></div><div><span class="pn">Mi Energía</span><small>Índice de Comportamiento Energético (ICE)</small></div></div>
   <button class="a11y-btn" id="a11yBtn" aria-expanded="false" aria-controls="a11y" onclick="const p=document.getElementById('a11y');p.classList.toggle('hidden');this.setAttribute('aria-expanded',!p.classList.contains('hidden'))">♿ Accesibilidad</button>
+  <button class="juryb" onclick="openJury()" aria-haspopup="dialog">🧭 Para el jurado</button>
   <div class="rolechip"><span id="roleTxt"></span><button onclick="document.getElementById('login').classList.remove('hidden');lgCount()">Cambiar perfil</button></div>
   <nav id="nav" aria-label="Secciones">
     <button data-v="inicio" class="on">🌐 Gemelo digital</button>
@@ -462,6 +472,7 @@ html.rm *,html.rm *::before{animation:none!important;transition:none!important}
         <div class="kpi c4"><div class="l">CO₂ evitado (térmicas)</div><div class="v" id="nCo2"></div><div class="d">0,40 kg/kWh marginal en El Niño (supuesto)</div></div>
       </div>
     </div>
+    <div class="card c12" id="escCard"></div>
     <div class="card c12" id="shieldCard"></div>
   </div>
 </section>
@@ -569,6 +580,7 @@ html.rm *,html.rm *::before{animation:none!important;transition:none!important}
       <div class="phase" style="border-color:var(--serious)"><b>Fase 2 · Semáforo para Críticos y En riesgo</b><p id="ph2"></p></div>
       <div class="phase" style="border-color:var(--warn)"><b>Fase 3 · Reto de barrio en El Niño</b><p>Se activa con la alerta del IDEAM. Descuentos financiados con el costo evitado de la energía de punta.</p></div>
     </div>
+    <div class="card c12" id="robCard"></div>
   </div>
 </section>
 <!-- ===== GRUPO EPM ===== -->
@@ -1202,6 +1214,36 @@ function renderIhd(){const box=document.getElementById('ihd');if(!box)return;con
 function lgCount(){const T=[[19.8,1],[9.2,1],[2260,0]];['lgS1','lgS2','lgS3'].forEach((id,k)=>{const e=document.getElementById(id);let t0=null;const step=ts=>{t0??=ts;const p=Math.min(1,(ts-t0)/1600),v=T[k][0]*(1-Math.pow(1-p,3));e.textContent=fmt(v,T[k][1]);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
 document.querySelectorAll('.lg-tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.lg-tabs button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});document.querySelectorAll('.lg-pane').forEach(p=>p.classList.toggle('hidden',p.dataset.p!==b.dataset.r))});
 
+
+// ===== MAPA PARA EL JURADO =====
+const GH='https://github.com/yrestrepoa/mi-energia-ice-epm/blob/main/';
+const JM=[['Perfiles de consumo (no supervisado)','K-Means sobre forma y nivel de la curva; nivel Eficiente a Extremo','epm','Tabla ICE'],['Salud de pago (supervisado)','Regresión logística, validación agrupada por hogar, AUC con intervalo','epm','Ver robustez'],['ICE 0-100','5 subíndices interpretables con pesos justificados y análisis de sensibilidad','hogar','Ficha de un hogar'],['Portafolio sugerido','Hasta 3 productos por hogar en kWh y pesos, con servicios reales de EPM','hogar','Ver portafolio'],['Estrategia El Niño','Plan por hogar, escenarios y aporte agregado en MW, GWh y m³','nino','Simulador'],['NILM (opcional)','Señales de nevera o motor, carga base, ducha y solar; casa 3D','casa','Casa 3D']];
+const JE=[['Video pitch de 3 minutos','Enlace de YouTube en la entrega',null],['Tabla ICE con subíndices y segmento','resultados/tabla_ice.csv',GH+'resultados/tabla_ice.csv'],['Ficha de cliente cuantificada','resultados/fichas_clientes.csv',GH+'resultados/fichas_clientes.csv'],['Impacto El Niño (MW, GWh, clientes en riesgo)','Vista EPM y simulador, con escenarios','nino'],['Notebook ETL, variables, modelo y scoring','notebook/ICE_EPM.ipynb',GH+'notebook/ICE_EPM.ipynb'],['Dashboard para el pitch','Esta plataforma',null]];
+window.openJury=()=>{const row=(n,[t,d,v,l])=>`<div class="jrow"><span class="n">${n}</span><div><b>${t}</b>${d}</div>${v?(String(v).startsWith('http')?`<a href="${v}" target="_blank" rel="noopener">Abrir ↗</a>`:`<button onclick="jumpTo('${v}')">${l||'Ver'}</button>`):''}</div>`;
+  document.getElementById('juryBody').innerHTML=`<div class="jcols"><div><h3>Módulos del reto</h3>${JM.map((m,i)=>row(i+1,m)).join('')}</div><div><h3>Entregables</h3>${JE.map((e,i)=>row(i+1,[e[0],e[1],e[2],'Ver'])).join('')}<p class="muted" style="font-size:12.5px;margin-top:10px">Código: <a href="https://github.com/yrestrepoa/mi-energia-ice-epm" target="_blank" rel="noopener">github.com/yrestrepoa/mi-energia-ice-epm ↗</a></p></div></div>`;
+  const j=document.getElementById('jury');j.classList.remove('hidden');j.querySelector('.jx').focus()};
+window.closeJury=()=>document.getElementById('jury').classList.add('hidden');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeJury()});
+window.jumpTo=v=>{closeJury();const r=['hogar','casa'].includes(v)&&role==='user'?'user':(ROLES.epm.views.includes(v)?'epm':'user');if(role!==r||document.getElementById('login').offsetParent!==null)enter(r);show(v);if(v==='epm')setTimeout(()=>document.getElementById('robCard').scrollIntoView({behavior:'smooth'}),200)};
+// ===== ROBUSTEZ DEL ICE =====
+function renderRob(){const c=document.getElementById('robCard');if(!c||!D.robustez)return;const R=D.robustez,v=R.corr.vars,i=v.indexOf('ICE');
+  const NAMES={sub_eficiencia:'Subíndice eficiencia',sub_punta:'Subíndice punta',sub_pago:'Subíndice pago',sub_calidad:'Subíndice calidad',sub_estabilidad:'Subíndice estabilidad',kwh_mes:'Consumo kWh/mes',pct_punta:'% en hora punta',facturas_pendientes:'Facturas pendientes',mora_real:'Mora real (historial)'};
+  const bars=v.map((k,j)=>[k,R.corr.m[i][j]]).filter(([k])=>k!=='ICE');
+  c.innerHTML=`<h3>🔬 ¿Qué tan confiable es el ICE?</h3><p class="hint">Pruebas del notebook (sección 6b) para responder con datos, no con opinión</p>
+  <div class="grid" style="gap:12px"><div class="kpi c3"><div class="l">Ranking si los pesos cambian ±10%</div><div class="v">${fmt(R.pm10.spearman_media,2)}</div><div class="d">correlación de Spearman con el ICE original (1 = idéntico). Solo ${fmt(R.pm10.cambio_segmento_media*100,1)}% de hogares cambia de segmento</div></div>
+  <div class="kpi c3"><div class="l">Y si cambian ±25%</div><div class="v">${fmt(R.pm25.spearman_media,2)}</div><div class="d">peor caso típico (p5): ${fmt(R.pm25.spearman_p5,2)}. ${fmt(R.pm25.cambio_segmento_media*100,1)}% cambia de segmento</div></div>
+  <div class="kpi c3"><div class="l">Modelo de mora (AUC)</div><div class="v">${fmt(R.auc.auc,2)}</div><div class="d">intervalo 95%: ${fmt(R.auc.ic95[0],2)} a ${fmt(R.auc.ic95[1],2)}. Azar: 0,50</div></div>
+  <div class="kpi c3"><div class="l">Solo con el historial de pago</div><div class="v">${fmt(R.auc.base_historial,2)}</div><div class="d">Con 22 hogares el modelo <b>no supera</b> esta línea base. Lo decimos: con la base completa de EPM se recalibra</div></div></div>
+  <h3 style="margin-top:14px">Correlación del ICE con cada variable</h3><p class="hint">Spearman, 22 hogares. Verde: sube con el ICE; naranja: baja cuando el ICE sube</p>
+  ${bars.map(([k,r])=>`<div class="subrow" style="grid-template-columns:190px 1fr 46px"><span>${NAMES[k]||k}</span><div class="track" style="position:relative;background:#f1f4f2"><div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:#bbb"></div><div class="fill" style="position:absolute;${r>=0?'left:50%':'right:50%'};width:${Math.abs(r)*50}%;background:${r>=0?'#007934':'#d9581a'}"></div></div><b class="num">${fmt(r,2)}</b></div>`).join('')}
+  <p class="muted" style="font-size:12.5px;margin:8px 0 0">Lectura: el ICE baja cuando el consumo sube (−0,71) y cuando hay más mora (−0,17). El subíndice de estabilidad casi no se relaciona con el ICE total: es candidato a perder peso con más datos.</p>`}
+// ===== ESCENARIOS EL NIÑO =====
+function renderEsc(){const c=document.getElementById('escCard');if(!c||!D.nino.escenarios)return;const E=D.nino.escenarios;
+  c.innerHTML=`<h3>📐 Impacto con rango, no con un solo número</h3><p class="hint">Sobre 1.000.000 de clientes residenciales. Mismo modelo, tres juegos de supuestos</p>
+  <table><thead><tr><th>Escenario</th><th class="num">Adopción</th><th class="num">Carga movida en punta</th><th class="num">Ahorro de energía</th><th class="num">MW evitados</th><th class="num">GWh en 6 meses</th><th class="num">Millones de m³ de agua</th></tr></thead><tbody>
+  ${Object.entries(E).map(([k,e])=>`<tr${k==='Base'?' style="font-weight:700"':''}><td>${k}</td><td class="num">${fmt(e.adopcion*100)}%</td><td class="num">${fmt(e.mov_punta*100)}%</td><td class="num">${fmt(e.ahorro*100)}%</td><td class="num">${fmt(e.MW,1)}</td><td class="num">${fmt(e.GWh_6m,1)}</td><td class="num">${fmt(e.GWh_6m*1e6/1.96/1e6,1)}</td></tr>`).join('')}</tbody></table>
+  <p class="muted" style="font-size:12.5px;margin:8px 0 0">Para el pitch: "entre ${fmt(E.Conservador.MW,0)} y ${fmt(E.Optimista.MW,0)} MW en la hora punta, ${fmt(E.Base.MW,1)} MW en el escenario base". Agua: 1 m³ turbinado ≈ 1,96 kWh (supuesto). Un piloto con grupo de control convierte estos supuestos en evidencia.</p>`}
+
 // ===== NEXO AGUA =====
 const L_KWH=510; // 1 kWh ≈ 0,51 m³ turbinados (1 m³ ≈ 1,96 kWh)
 // ===== EMPRESAS: canales reales de EPM (verificados en comercializadorenergia.epm.com.co, dic. 2026) =====
@@ -1242,7 +1284,7 @@ function renderWater(){const c=document.getElementById('waterCard');if(!c)return
   c.innerHTML=`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div class="shape" aria-hidden="true">💧</div><div style="flex:1;min-width:240px"><b>Meta de agua del mes: ahorra ${fmt(l)} litros del embalse</b><p class="muted" style="margin:3px 0 0">Cada kWh que no usas deja unos ${L_KWH} litros de agua en el embalse (supuesto: 1 m³ ≈ 1,96 kWh). Si bajas 8% tu consumo, equivale a ${fmt(l/150)} días del agua que usa una familia (150 litros por día).</p><p class="muted" style="margin:6px 0 0;font-size:12px">💧 Medida CRA de uso responsable del agua: consumo básico de 14 m³ al mes en el Valle de Aburrá y 13 m³ en Rionegro. Fuente: epm.com.co.</p></div><div class="kpi"><div class="l">Litros por cada kWh</div><div class="v" style="color:#1d7fc4">${L_KWH}</div></div></div>`}
 function labelSvgs(){document.querySelectorAll('main svg:not([role])').forEach(sv=>{sv.setAttribute('role','img');const t=sv.closest('.card,.twin')?.querySelector('h3,h1');sv.setAttribute('aria-label',t?t.textContent:'Gráfico')})}
 // ===== navegación =====
-function renderAll(){renderWA();renderSem();renderHogar();renderReto();renderEpm();renderGrupo();renderTwin();renderMetas();renderCampanas();renderNino();renderCasa();renderHuella();renderUserBanner();renderEmpresa();renderClim();renderShield();renderDR();renderWater();renderCreg();renderFactura();renderFxEpm();renderIhd();labelSvgs()}
+function renderAll(){renderWA();renderSem();renderHogar();renderReto();renderEpm();renderGrupo();renderTwin();renderMetas();renderCampanas();renderNino();renderCasa();renderHuella();renderUserBanner();renderEmpresa();renderClim();renderShield();renderDR();renderWater();renderCreg();renderFactura();renderFxEpm();renderIhd();renderRob();renderEsc();labelSvgs()}
 function show(v){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));['inicio','factura','pantalla','wa','sem','hogar','metas','reto','epm','grupo','campanas','nino','casa','huella','empresa'].forEach(x=>document.getElementById('v-'+x).classList.toggle('hidden',x!==v));document.getElementById('hhBar').classList.toggle('hidden',['epm','inicio','grupo','campanas','nino','empresa'].includes(v));document.querySelectorAll('#nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));renderExplain(v);if(a11y.auto)setTimeout(readScreen,300);window.scrollTo(0,0);renderAll()}
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 sel.onchange=()=>{st.h=sel.value;renderAll()};document.getElementById('bz').onchange=renderEmpresa;buildA11y();applyA11y();

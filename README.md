@@ -21,6 +21,11 @@ Un mismo motor, el **ICE (0-100)**, calculado cada noche con la lectura horaria 
 ## Factura digital segura
 El QR del contador solo identifica el contrato y permite pagar por referencia, sin mostrar datos. Para ver la cuenta se necesita: código de activación de un solo uso que viene dentro de la última factura de papel, últimos 4 dígitos de la cédula del titular y un código al celular registrado. Después se entra con huella o cara. Tres intentos fallidos bloquean la activación y se avisa al titular. Lo marcado como "Propuesta" en la app no es un servicio actual de EPM.
 
+## Robustez (notebook, sección 6b)
+- Sensibilidad de pesos: con cada peso movido ±10%, el ranking se mantiene (Spearman 0,99) y solo 3,7% de hogares cambia de segmento; con ±25%, Spearman 0,98.
+- Modelo de mora: AUC 0,67 (IC 95% 0,58 a 0,75). Con 22 hogares no supera a la línea base del historial de pago (0,70); se recalibra con la base completa.
+- Impacto El Niño en escenarios: conservador 4 MW, base 19,8 MW, optimista 42 MW.
+
 ## Accesibilidad
 Explicación en lenguaje sencillo en cada pantalla con lectura en voz alta, texto grande, alto contraste, modo simple, reducir animaciones, navegación por teclado, enlace para saltar al contenido, etiquetas para lectores de pantalla y semáforo con formas y palabras (no solo color).
 
