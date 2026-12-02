@@ -11,10 +11,13 @@ Un mismo motor, el **ICE (0-100)**, calculado cada noche con la lectura horaria 
 | 3 | 🏆 **Reto de barrio "Horas Verdes"**: puntos por % de mejora, canjeables por descuento | Activado durante El Niño |
 
 ## Perfiles
-- **Cliente (hogar):** Mi hogar (ICE, factura y pago PSE, portafolio), asistente que responde por texto y voz con sus datos reales, gemelo 3D de la casa con los aparatos inferidos por NILM, semáforo, Mi huella de CO₂ con el bosque del barrio, Mis metas y reto de barrio con los vecinos anonimizados.
+- **Cliente (hogar):** Mi hogar (ICE, portafolio, meta CREG 101 120), Mi factura (factura digital con activación segura, alternativas de pago, acuerdo en cuotas, recordatorios y puntos por pagar a tiempo), asistente que responde por texto y voz con sus datos reales, gemelo 3D de la casa con los aparatos inferidos por NILM, semáforo, Mi huella de CO₂ con el bosque del barrio, Mis metas y reto de barrio con los vecinos anonimizados.
 - **Plataforma EPM:** gemelo digital, simulador "Botón El Niño" por intensidad, ficha de cualquier cliente, centro de campañas por segmento, vista El Niño y vista Grupo EPM.
 
 - **Empresa:** ICE empresarial, penalización por energía reactiva, oportunidades priorizadas y respuesta de demanda (datos sintéticos, señalados en pantalla).
+
+## Factura digital segura
+El QR del contador solo identifica el contrato y permite pagar por referencia, sin mostrar datos. Para ver la cuenta se necesita: código de activación de un solo uso que viene dentro de la última factura de papel, últimos 4 dígitos de la cédula del titular y un código al celular registrado. Después se entra con huella o cara. Tres intentos fallidos bloquean la activación y se avisa al titular. Lo marcado como "Propuesta" en la app no es un servicio actual de EPM.
 
 ## Accesibilidad
 Explicación en lenguaje sencillo en cada pantalla con lectura en voz alta, texto grande, alto contraste, modo simple, reducir animaciones, navegación por teclado, enlace para saltar al contenido, etiquetas para lectores de pantalla y semáforo con formas y palabras (no solo color).

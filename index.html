@@ -110,6 +110,11 @@ input[type=range]{width:100%;accent-color:var(--brand)}
 .act{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;cursor:pointer}
 .act input{width:18px;height:18px;accent-color:var(--brand)}.act .pts{margin-left:auto;color:var(--brand);font-weight:700;font-size:12.5px}
 .prog{height:12px;border-radius:999px;background:#edf1ee;overflow:hidden;margin:10px 0}.prog>div{height:100%;background:linear-gradient(90deg,#7ad400,#007934);transition:width .4s}
+.steps{display:flex;gap:8px;margin:10px 0 14px;flex-wrap:wrap}.steps span{flex:1;min-width:120px;padding:8px 10px;border-radius:10px;background:#f1f4f2;font-size:13px;color:var(--ink2)}.steps span.on{background:#e3f2e8;color:#00592a;font-weight:600}.steps span.done{background:var(--brand);color:#fff}
+.payopt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.payopt button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px;font:inherit;cursor:pointer;color:var(--ink)}.payopt button:hover,.payopt button:focus-visible{border-color:var(--brand)}.payopt b{display:block;margin:4px 0 2px}.payopt small{color:var(--ink2)}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fff1e6;color:#9a4a12;margin-left:4px;font-weight:600}.tag.real{background:#e3f2e8;color:#00592a}
+.otp{font:inherit;font-size:22px;letter-spacing:8px;width:190px;text-align:center;padding:8px;border:1px solid var(--line);border-radius:10px}
+@media(max-width:800px){.payopt{grid-template-columns:1fr}}
 .paybtn{border:0;background:var(--brand);color:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
 .fchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.fchips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font:inherit;font-size:12.5px;cursor:pointer}
 .fchips button.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
@@ -190,6 +195,7 @@ html.rm *,html.rm *::before{animation:none!important;transition:none!important}
   <nav id="nav" aria-label="Secciones">
     <button data-v="inicio" class="on">🌐 Gemelo digital</button>
     <button data-v="hogar">🏠 Mi hogar</button>
+    <button data-v="factura">🧾 Mi factura</button>
     <button data-v="wa">🤖 Asistente</button>
     <button data-v="casa">🏡 Mi casa 3D</button>
     <button data-v="sem">🚦 Semáforo</button>
@@ -315,6 +321,17 @@ html.rm *,html.rm *::before{animation:none!important;transition:none!important}
   </div>
 </section>
 
+<!-- ===== MI FACTURA (usuario) ===== -->
+<section id="v-factura" class="hidden">
+  <div class="grid">
+    <div class="card c12" id="fxAct"></div>
+    <div class="card c5" id="fxBill"></div>
+    <div class="card c7"><h3>¿Cómo quieres pagar?</h3><p class="hint">Elige la forma que mejor se ajuste a tu bolsillo. <span class="tag real">EPM hoy</span> ya existe en EPM · <span class="tag">Propuesta</span> idea de este prototipo</p><div class="payopt" id="fxPay"></div><div id="fxPlan" style="margin-top:12px"></div></div>
+    <div class="card c6" id="fxRem"></div>
+    <div class="card c6" id="fxStreak"></div>
+  </div>
+</section>
+
 <!-- ===== METAS (usuario) ===== -->
 <section id="v-metas" class="hidden">
   <div class="grid">
@@ -350,6 +367,7 @@ html.rm *,html.rm *::before{animation:none!important;transition:none!important}
       <h3 style="margin-top:16px">Hogares de la muestra en la campaña</h3>
       <table><thead><tr><th>Hogar</th><th>Nivel</th><th>Segmento</th><th class="num">ICE</th><th class="num">kW movibles</th></tr></thead><tbody id="cTbl"></tbody></table>
     </div>
+    <div class="card c12" id="fxEpm"></div>
   </div>
 </section>
 
@@ -758,7 +776,7 @@ function renderGrupo(){
 }
 
 // ===== PERFILES =====
-const ROLES={user:{views:['hogar','wa','casa','huella','sem','metas','reto'],home:'hogar',label:'👤 Cliente'},epm:{views:['inicio','nino','epm','campanas','hogar','grupo'],home:'inicio',label:'🏢 EPM'},biz:{views:['empresa'],home:'empresa',label:'🏭 Empresa'}};
+const ROLES={user:{views:['hogar','factura','wa','casa','huella','sem','metas','reto'],home:'hogar',label:'👤 Cliente'},epm:{views:['inicio','nino','epm','campanas','hogar','grupo'],home:'inicio',label:'🏢 EPM'},biz:{views:['empresa'],home:'empresa',label:'🏭 Empresa'}};
 let role=null;
 function toast(t){const e=document.getElementById('toast');e.innerHTML=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),3200)}
 function enter(r){
@@ -853,6 +871,8 @@ function answer(q){
   const peakHr=h.curva.indexOf(Math.max(...h.curva));
   if(/meta|creg|incentivo|exceso|recargo/.test(t)){const m=h.mensual.slice(-13),hi=m.slice(0,-1),meta=hi.reduce((x,y)=>x+y[1],0)/Math.max(1,hi.length),r=m[m.length-1][1]/meta;
     return `🎯 Tu meta (promedio de 12 meses) es *${fmt(meta)} kWh*. El último mes usaste ${fmt(r*100)}% de ella.\n${r<.9?'🟢 Estás en zona de ahorro: recibes incentivo.':r<=1.1?'🟡 Zona neutra: pagas tarifa normal.':'🔴 Pasaste el 110%: solo el exceso tiene cobro adicional.'}\nAsí lo define la Resolución CREG 101 120 de 2026.`}
+  if(/cuota|acuerdo|no puedo pagar|atrasad/.test(t))return `🤝 Podemos ayudarte: divide lo que debes en cuotas, elige la fecha en que pagas o pásate a Energía Prepago (tu deuda queda a 0% de interés). Entra a *Mi factura* para simularlo.`;
+  if(/digital|papel|qr/.test(t))return `📲 Escanea el QR del contador (solo identifica el contrato), escribe el código de activación que viene dentro de tu última factura de papel y los 4 últimos dígitos de tu cédula, y confirma con el código que llega a tu celular. Después entras con tu huella. Ganas 100 puntos.`;
   if(/prepago|recarga/.test(t))return `💳 *Energía Prepago EPM*: el medidor se instala sin costo, pagas solo lo que recargas con la misma tarifa y subsidios, y si tienes deuda se financia a 0% de interés (10% de cada recarga la abona).`;
   if(/sub|aument|alta|cara|por qu/.test(t)){
     const d=prev?last.kwh-prev.kwh:0;
@@ -963,6 +983,7 @@ const EXPLAIN={
  campanas:['🚀','<b>¿Para qué sirve?</b> Para enviar el mensaje correcto a las personas correctas. Eliges un grupo de hogares y una acción, y ves a cuántos llega y cuánto ayuda.'],
  grupo:['🔗','<b>¿Qué ves aquí?</b> Cómo la misma idea sirve para el agua, el gas y los otros países del Grupo EPM.'],
  hogar:['🏠','<b>Tu resumen.</b> Tu nota de energía (ICE) va de 0 a 100: más alta es mejor. Abajo ves cuánto consumes, tus facturas y qué puedes hacer para pagar menos.'],
+ factura:['🧾','<b>Tu factura, sin papel.</b> Aquí ves cuánto debes y cuándo vence, eliges cómo pagar y activas recordatorios para no atrasarte. Pagar a tiempo suma puntos.'],
  wa:['🤖','<b>Tu asistente.</b> Escríbele o háblale como a una persona. Por ejemplo: "¿por qué subió mi factura?". Responde con los datos de tu medidor.'],
  casa:['🏡','<b>Tu casa por dentro.</b> Mueve la hora y mira qué aparato gasta más. El rojo gasta mucho; el verde, poco. Es una estimación hecha con tu medidor.'],
  sem:['🚦','<b>Tu semáforo.</b> Verde: puedes usar energía tranquilo. Amarillo: estás gastando más de lo normal. Rojo: es la hora más cara, espera si puedes.'],
@@ -1028,6 +1049,66 @@ function renderCreg(){const c=document.getElementById('cregCard');if(!c)return;c
   <div class="kpi c6" style="border-left:5px solid ${z[3]};padding-left:12px"><div class="l">${z[0]} ${z[1]}</div><div class="d" style="font-size:14px;color:var(--ink)">${z[2]}</div></div></div>
   <p class="muted" style="font-size:12px;margin:8px 0 0">Factor sobre el exceso: 1,3 estratos 1 a 3 · 1,5 estratos 4 a 6 · 1,7 comercial e industrial. Cálculo de ejemplo con factor 1,3 (la muestra no trae estrato). Fuente: epm.com.co.</p>`}
 // ===== META DE AGUA CRA (fuente: epm.com.co/uso-responsable-agua-medida-cra) =====
+
+// ===== MI FACTURA: factura digital segura + alternativas de pago =====
+const FX={};const fxS=id=>FX[id]||(FX[id]={step:0,code:null,canal:'WhatsApp',pago:null,cuotas:6,rem:{d3:true,dv:true,alza:true},fecha:null});
+function fxDebt(h){return h.facturas.filter(f=>f.estado==='Pendiente')}
+function renderFactura(){
+  const box=document.getElementById('fxAct');if(!box)return;const h=H[st.h],S=fxS(st.h),[last]=lastBills(h),pend=fxDebt(h),deuda=pend.reduce((a,f)=>a+f.valor,0);
+  const lbl=['1. Escanea el QR','2. Código de tu factura','3. Código al celular','4. Huella y canal'];
+  const bar=`<div class="steps">${lbl.map((t,i)=>`<span class="${S.step>i?'done':S.step===i?'on':''}">${S.step>i?'✓ ':''}${t}</span>`).join('')}</div>`;
+  let body='';
+  if(S.step===0)body=`<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><svg viewBox="0 0 21 21" width="96" height="96" aria-label="Código QR de ejemplo" role="img" style="border:6px solid #fff;outline:1px solid var(--line);border-radius:6px">${qrDemo()}</svg><div style="flex:1;min-width:240px"><p style="margin:0 0 6px">El <b>QR de tu contador</b> solo dice cuál es el contrato. <b>No abre tu cuenta ni muestra datos.</b> Quien lo escanee sin verificarse solo puede pagar esa factura, como hoy se paga con la referencia.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="chip" onclick="toast('💳 Pagar contrato ${st.h} por referencia: sin ver nombre, consumo ni deuda detallada (simulación)')">Solo pagar este contrato</button><button class="paybtn" onclick="fxGo(1)">Soy el titular: activar</button></div></div></div>`;
+  if(S.step===1)body=`<p style="margin:0 0 8px">Escribe el <b>código de activación</b> que viene <b>dentro</b> de tu última factura de papel (como el sobre del PIN de un banco). Sirve una sola vez y vence en 30 días. Agrega los últimos 4 dígitos de la cédula del titular.</p><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end"><label>Código de activación<br><input id="fxAct1" class="otp" style="letter-spacing:3px;font-size:16px;width:170px" maxlength="8" placeholder="Ej. EPM-4821" value=""></label><label>Últimos 4 de la cédula<br><input id="fxCed" class="otp" style="letter-spacing:4px;font-size:16px;width:120px" inputmode="numeric" maxlength="4" placeholder="••••"></label><button class="paybtn" onclick="fxCed()">Continuar</button></div><p class="muted" style="font-size:12.5px;margin:8px 0 0">Demostración: usa <b>EPM-4821</b>. ¿No tienes la factura o el celular registrado? Actívala en una oficina de EPM con tu cédula.</p>`;
+  if(S.step===2)body=`<p style="margin:0 0 8px">Te enviamos un código de 6 números al celular registrado (termina en ••${String(st.h).replace(/\D/g,'').slice(-2)||'27'}). Vence en 5 minutos.</p><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><input id="fxOtp" class="otp" inputmode="numeric" maxlength="6" aria-label="Código de seguridad"><button class="paybtn" onclick="fxOtp()">Verificar</button><span class="muted" style="font-size:12.5px">Demostración: el código es <b>${S.code}</b></span></div>`;
+  if(S.step===3)body=`<div class="rec" style="align-items:center"><div class="ico" aria-hidden="true">👆</div><div style="flex:1"><b>Entra la próxima vez con tu huella o tu cara</b><p>Así nadie más entra aunque tenga tu contrato. Si alguien intenta entrar desde otro celular, te avisamos por WhatsApp.</p></div><label class="switch"><input type="checkbox" checked aria-label="Usar huella o cara"><span></span></label></div><p style="margin:0 0 8px">¿Dónde quieres recibir tu factura cada mes?</p><div class="fchips" style="margin-bottom:10px">${['WhatsApp','Esta app','Correo','Seguir con papel'].map(c=>`<button class="chip ${S.canal===c?'on':''}" onclick="fxS(st.h).canal='${c}';renderFactura()">${c}</button>`).join('')}</div><button class="paybtn" onclick="fxGo(4);toast('🌳 Factura digital activada: +100 puntos para tu reto')">Activar factura digital</button>`;
+  if(S.step>=4)body=`<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="shape" aria-hidden="true">✅</div><div style="flex:1"><b>Tu factura digital está activa${S.canal==='Seguir con papel'?' (y sigues recibiendo papel)':` por ${S.canal}`}.</b><p class="muted" style="margin:3px 0 0">Te llega el mismo día que se genera, con tu nota ICE y consejos para pagar menos. Ganaste <b>100 puntos</b>. Puedes volver al papel cuando quieras.</p></div><button class="chip" onclick="fxGo(0)">Ver de nuevo</button></div>`;
+  box.innerHTML=`<h3>📲 Activa tu factura digital</h3><p class="hint">En vez de esperar el papel casa por casa, recibe tu factura al instante y de forma segura.</p>${bar}${body}`;
+  // factura del mes
+  const venc=new Date(last.vence),dias=Math.round((venc-new Date(last.fecha))/864e5);
+  document.getElementById('fxBill').innerHTML=`<h3>Tu factura de ${mesTxt(last.fecha.slice(0,7))}</h3><p class="hint">Energía · contrato ${st.h}</p>
+   <div class="kpi"><div class="l">Total a pagar</div><div class="v">${cop(deuda||last.valor)}</div><div class="d">${pend.length>1?`Incluye ${pend.length} facturas pendientes`:`${fmt(last.kwh,1)} kWh · vence el ${last.vence}`}</div></div>
+   <div style="margin:12px 0;padding:10px 12px;border-radius:10px;background:${pend.length>1?'#fdecea':pend.length?'#fff6e0':'#e3f2e8'}">${pend.length>1?`⚠️ Tienes ${pend.length} facturas sin pagar. Aún puedes ponerte al día con un acuerdo de pago o con Energía Prepago, donde la deuda queda a 0% de interés.`:pend.length?`⏰ Vence el <b>${last.vence}</b>. Te avisamos 3 días antes.`:'✅ Estás al día. ¡Gracias!'}</div>
+   <table><thead><tr><th>Mes</th><th class="num">kWh</th><th class="num">Valor</th><th>Estado</th></tr></thead><tbody>${h.facturas.filter(f=>f.estado!=='Cancelada').slice(-4).reverse().map(f=>`<tr><td>${mesTxt(f.fecha.slice(0,7))}</td><td class="num">${fmt(f.kwh,1)}</td><td class="num">${cop(f.valor)}</td><td>${f.estado==='Pagada'?(f.retraso!=null&&f.retraso>0?'🟡 Pagada tarde':'🟢 Pagada'):'🔴 Pendiente'}</td></tr>`).join('')}</tbody></table>
+   <button class="paybtn" style="margin-top:10px" onclick="toast('📄 Descargando tu factura en PDF (simulación)')">Descargar PDF</button>`;
+  // opciones de pago
+  const O=[['pse','💻','Pago en línea','PSE desde tu banco, en 2 minutos.',1],['efectivo','🏪','En efectivo cerca de ti','Puntos de pago y corresponsales. Muestra el código de tu factura.',1],['prepago','💳','Energía Prepago','Recarga lo que puedas. Deuda a 0% de interés: 10% de cada recarga la abona.',1],['cuotas','🗓️','Acuerdo de pago','Divide lo que debes en cuotas que sí puedas pagar.',0],['fecha','📅','Elige tu fecha de pago','Paga cuando recibes tu sueldo o subsidio.',0],['auto','🔁','Pago automático','Se descuenta solo; te avisamos antes.',0]];
+  document.getElementById('fxPay').innerHTML=O.map(([k,i,t,d,real])=>`<button onclick="fxPick('${k}')" aria-pressed="${S.pago===k}" style="${S.pago===k?'border-color:var(--brand);background:#f2faf5':''}"><span aria-hidden="true">${i}</span><b>${t}</b><small>${d}</small><br><span class="tag ${real?'real':''}" style="margin:6px 0 0">${real?'EPM hoy':'Propuesta'}</span></button>`).join('');
+  const pl=document.getElementById('fxPlan'),D=deuda||last.valor;
+  pl.innerHTML=S.pago==='cuotas'?`<div class="rec" style="display:block"><b>Simula tu acuerdo</b><p class="muted" style="margin:2px 0 8px">Debes ${cop(D)}. Elige en cuántos meses pagar.</p><input type="range" min="2" max="12" value="${S.cuotas}" id="fxQ" aria-label="Número de cuotas" style="width:100%"><p style="margin:6px 0 0">${S.cuotas} cuotas de <b>${cop(Math.ceil(D/S.cuotas/100)*100)}</b> + tu consumo del mes. <span class="muted">Supuesto: sin intereses durante la alerta El Niño.</span></p><button class="paybtn" style="margin-top:8px" onclick="toast('🤝 Solicitud enviada. Te confirmamos por WhatsApp.')">Solicitar acuerdo</button></div>`
+   :S.pago==='fecha'?`<div class="rec" style="display:block"><b>¿Qué día te queda mejor?</b><div class="fchips" style="margin-top:8px">${[5,10,15,20,25,30].map(d=>`<button class="chip ${S.fecha===d?'on':''}" onclick="fxS(st.h).fecha=${d};renderFactura();toast('📅 Tu factura vencerá cerca del día ${d}')">Día ${d}</button>`).join('')}</div></div>`
+   :S.pago==='efectivo'?`<div class="rec" style="display:block"><b>Código para pagar en efectivo</b><p style="font-size:22px;letter-spacing:3px;margin:6px 0">${String(last.valor).padStart(8,'0')}-${st.h}</p><p class="muted" style="margin:0">Dilo o muéstralo en el punto de pago. No necesitas la factura de papel.</p></div>`
+   :S.pago?`<div class="rec" style="display:block">${{pse:'🔒 Te llevaríamos a PSE para pagar de forma segura (simulación).',prepago:'💳 Un asesor te contacta para instalar el medidor prepago sin costo. Pagas con la misma tarifa y conservas tu subsidio.',auto:'🔁 Elige tu banco y la fecha. Te avisamos 2 días antes de cada cobro y puedes cancelarlo cuando quieras.'}[S.pago]}</div>`:'';
+  const q=document.getElementById('fxQ');if(q)q.oninput=e=>{S.cuotas=+e.target.value;renderFactura();document.getElementById('fxQ').focus()};
+  // recordatorios
+  const proj=h.kwh_mes*h.tarifa,R=[['d3','3 días antes de que venza'],['dv','El día que vence'],['alza','Si tu factura de este mes viene más alta']];
+  document.getElementById('fxRem').innerHTML=`<h3>🔔 Recordatorios</h3><p class="hint">Por WhatsApp o mensaje de texto. Tú decides cuáles.</p>${R.map(([k,t])=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)"><span>${t}</span><label class="switch"><input type="checkbox" ${S.rem[k]?'checked':''} onchange="fxS(st.h).rem['${k}']=this.checked" aria-label="${t}"><span></span></label></div>`).join('')}
+   <p class="muted" style="font-size:13px;margin:10px 0 0">📈 A mitad de mes te contamos cuánto va tu factura con los datos del medidor. Este mes va para unos <b>${cop(proj)}</b>.${h.p_mora>=.5?' Como has tenido atrasos, te ofreceremos ayuda <b>antes</b> de que se venza, no después.':''}</p>`;
+  // racha
+  const paid=h.facturas.filter(f=>f.estado==='Pagada'),onT=paid.filter(f=>f.retraso==null||f.retraso<=0).length,pts=onT*50+(S.step>=4?100:0)+(S.pago==='auto'?50:0);
+  document.getElementById('fxStreak').innerHTML=`<h3>⭐ Pagar a tiempo tiene premio</h3><p class="hint">Los puntos se suman a tu reto de barrio y se cambian por descuentos</p>
+   <div class="grid" style="gap:12px"><div class="kpi c6"><div class="l">Facturas pagadas a tiempo</div><div class="v">${onT} de ${paid.length+fxDebt(h).length}</div></div><div class="kpi c6"><div class="l">Tus puntos</div><div class="v" style="color:var(--brand)">${pts}</div></div></div>
+   <p class="muted" style="font-size:13px;margin:10px 0 0">+50 por cada factura pagada a tiempo · +100 por activar la factura digital · +50 por el pago automático. <span class="tag">Propuesta</span></p>`;
+}
+function qrDemo(){let o='',x=7;const f=(a,b)=>`<rect x="${a}" y="${b}" width="7" height="7" fill="none" stroke="#202020"/><rect x="${a+2}" y="${b+2}" width="3" height="3" fill="#202020"/>`;o+=f(.5,.5)+f(13.5,.5)+f(.5,13.5);for(let i=0;i<21;i++)for(let j=0;j<21;j++){if((i<8&&j<8)||(i>12&&j<8)||(i<8&&j>12))continue;x=(x*73+11)%97;if(x%3===0)o+=`<rect x="${i}" y="${j}" width="1" height="1" fill="#007934"/>`}return o}
+window.fxGo=n=>{const S=fxS(st.h);S.step=n;if(n===2)S.code=String(100000+Math.floor(Math.random()*9e5));renderFactura();document.getElementById('fxAct').querySelector('input,button.paybtn')?.focus()};
+window.fxCed=()=>{const v=document.getElementById('fxCed').value;if(document.getElementById('fxAct1').value.trim().toUpperCase()!=='EPM-4821'){toast('Código de activación no válido. Tras 3 intentos se bloquea y avisamos al titular.');return}if(!/^\d{4}$/.test(v)){toast('Escribe 4 números');return}fxGo(2)};
+window.fxOtp=()=>{const S=fxS(st.h);if(document.getElementById('fxOtp').value.trim()!==S.code){toast('El código no coincide. Revisa tu WhatsApp.');return}fxGo(3)};
+window.fxPick=k=>{fxS(st.h).pago=k;renderFactura()};
+window.fxS=fxS;
+// ===== EPM: factura digital y recaudo =====
+let fxAd=40;
+function renderFxEpm(){const c=document.getElementById('fxEpm');if(!c)return;const all=IDS.flatMap(i=>H[i].facturas.filter(f=>f.estado!=='Cancelada')),pr=all.filter(f=>f.estado==='Pendiente').length/all.length,a=fxAd/100;
+  const papel=NH*a*1500,mora=pr*a*.25,hojas=NH*a*12*2;
+  c.innerHTML=`<h3>🧾 Factura digital y pago a tiempo</h3><p class="hint">Cuánto gana EPM si los clientes reciben la factura en la app y usan recordatorios y alternativas de pago</p>
+  <label>Clientes con factura digital: <b>${fxAd}%</b><input type="range" min="5" max="90" value="${fxAd}" id="fxAd" style="width:100%" aria-label="Porcentaje de clientes con factura digital"></label>
+  <div class="grid" style="gap:12px;margin-top:10px"><div class="kpi c3"><div class="l">Ahorro en impresión y reparto</div><div class="v">$${fmt(papel/1e6,0)} M</div><div class="d">al mes (supuesto: $1.500 por factura)</div></div>
+  <div class="kpi c3"><div class="l">Facturas pendientes hoy</div><div class="v">${fmt(pr*100)}%</div><div class="d">en la muestra del reto</div></div>
+  <div class="kpi c3"><div class="l">Pendientes con la app</div><div class="v">${fmt((pr-mora)*100,1)}%</div><div class="d">supuesto: recordatorios y opciones bajan 25% la mora en quienes la usan</div></div>
+  <div class="kpi c3"><div class="l">Papel evitado</div><div class="v">${fmt(hojas/1e6,1)} M</div><div class="d">hojas al año</div></div></div>
+  <p class="muted" style="font-size:12.5px;margin:8px 0 0">Seguridad: el QR del contador solo identifica el contrato y permite pagar por referencia. Para ver datos se necesita el código de un solo uso que viene dentro de la factura de papel, la cédula del titular y un código al celular registrado; después, huella o cara. Base: ${fmt(NH)} clientes de referencia.</p>`;
+  document.getElementById('fxAd').oninput=e=>{fxAd=+e.target.value;renderFxEpm();document.getElementById('fxAd').focus()}}
+
 // ===== NEXO AGUA =====
 const L_KWH=510; // 1 kWh ≈ 0,51 m³ turbinados (1 m³ ≈ 1,96 kWh)
 // ===== EMPRESAS (sintético) =====
@@ -1065,8 +1146,8 @@ function renderWater(){const c=document.getElementById('waterCard');if(!c)return
   c.innerHTML=`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div class="shape" aria-hidden="true">💧</div><div style="flex:1;min-width:240px"><b>Meta de agua del mes: ahorra ${fmt(l)} litros del embalse</b><p class="muted" style="margin:3px 0 0">Cada kWh que no usas deja unos ${L_KWH} litros de agua en el embalse (supuesto: 1 m³ ≈ 1,96 kWh). Si bajas 8% tu consumo, equivale a ${fmt(l/150)} días del agua que usa una familia (150 litros por día).</p><p class="muted" style="margin:6px 0 0;font-size:12px">💧 Medida CRA de uso responsable del agua: consumo básico de 14 m³ al mes en el Valle de Aburrá y 13 m³ en Rionegro. Fuente: epm.com.co.</p></div><div class="kpi"><div class="l">Litros por cada kWh</div><div class="v" style="color:#1d7fc4">${L_KWH}</div></div></div>`}
 function labelSvgs(){document.querySelectorAll('main svg:not([role])').forEach(sv=>{sv.setAttribute('role','img');const t=sv.closest('.card,.twin')?.querySelector('h3,h1');sv.setAttribute('aria-label',t?t.textContent:'Gráfico')})}
 // ===== navegación =====
-function renderAll(){renderWA();renderSem();renderHogar();renderReto();renderEpm();renderGrupo();renderTwin();renderMetas();renderCampanas();renderNino();renderCasa();renderHuella();renderUserBanner();renderEmpresa();renderClim();renderShield();renderDR();renderWater();renderCreg();labelSvgs()}
-function show(v){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));['inicio','wa','sem','hogar','metas','reto','epm','grupo','campanas','nino','casa','huella','empresa'].forEach(x=>document.getElementById('v-'+x).classList.toggle('hidden',x!==v));document.getElementById('hhBar').classList.toggle('hidden',['epm','inicio','grupo','campanas','nino','empresa'].includes(v));document.querySelectorAll('#nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));renderExplain(v);if(a11y.auto)setTimeout(readScreen,300);window.scrollTo(0,0);renderAll()}
+function renderAll(){renderWA();renderSem();renderHogar();renderReto();renderEpm();renderGrupo();renderTwin();renderMetas();renderCampanas();renderNino();renderCasa();renderHuella();renderUserBanner();renderEmpresa();renderClim();renderShield();renderDR();renderWater();renderCreg();renderFactura();renderFxEpm();labelSvgs()}
+function show(v){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));['inicio','factura','wa','sem','hogar','metas','reto','epm','grupo','campanas','nino','casa','huella','empresa'].forEach(x=>document.getElementById('v-'+x).classList.toggle('hidden',x!==v));document.getElementById('hhBar').classList.toggle('hidden',['epm','inicio','grupo','campanas','nino','empresa'].includes(v));document.querySelectorAll('#nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));renderExplain(v);if(a11y.auto)setTimeout(readScreen,300);window.scrollTo(0,0);renderAll()}
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 sel.onchange=()=>{st.h=sel.value;renderAll()};document.getElementById('bz').onchange=renderEmpresa;buildA11y();applyA11y();
 document.getElementById('ninoBtn').onclick=e=>{st.nino=!st.nino;e.currentTarget.classList.toggle('on',st.nino);renderAll()};
