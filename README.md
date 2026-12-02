@@ -10,6 +10,10 @@ Un mismo motor, el **ICE (0-100)**, calculado cada noche con la lectura horaria 
 | 2 | 🚦 **Semáforo** LED junto a la nevera que cambia de color en hora punta | Hogares Críticos y En riesgo |
 | 3 | 🏆 **Reto de barrio "Horas Verdes"**: puntos por % de mejora, canjeables por descuento | Activado durante El Niño |
 
+## Perfiles
+- **Cliente (hogar):** Mi hogar (ICE, factura y pago PSE, portafolio), WhatsApp, semáforo, Mis metas y reto de barrio con los vecinos anonimizados.
+- **Plataforma EPM:** gemelo digital, ficha de cualquier cliente, centro de campañas por segmento, vista El Niño y vista Grupo EPM.
+
 ## Contenido
 - `index.html`: plataforma interactiva con el gemelo digital energético, WhatsApp, semáforo, ficha del hogar, reto de barrio, vista EPM ante El Niño y vista transversal del Grupo EPM (energía, agua y gas). Es un solo archivo estático: ábrelo en el navegador o despliégalo en Vercel o Netlify.
 - `notebook/ICE_EPM.ipynb`: ETL → variables → perfiles (K-Means) → salud de pago (regresión logística) → ICE → señales NILM → portafolio → estrategia ante El Niño.

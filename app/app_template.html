@@ -6,12 +6,10 @@
 <title>Mi Energía · ICE del Hogar (concepto Hackatón Innóvate Grupo EPM)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Tipografía oficial EPM (EPM Rounded BT). Se usa si está instalada en el equipo o si se agregan los archivos con licencia en /fonts. Si no, cae a Nunito. */
-@font-face{font-family:"Epm-Rounded";src:local("EPM Rounded BT"),local("EPMRoundedBT"),url("fonts/EPMRoundedBTVF.ttf") format("truetype");font-weight:100 900;font-display:swap}
 :root{--bg:#f6f6f6;--surface:#fff;--ink:#202020;--ink2:#666;--line:#e4e6e4;--brand:#007934;--brand2:#7ad400;--deep:#0d562d;--soft:#e8f4ec;
 --peak:#f47230;--good:#007934;--warn:#b07800;--serious:#d9581a;--crit:#c62828;--r:14px}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Epm-Rounded","EPM Rounded BT","Nunito",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+body{margin:0;font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
 header{background:#fff;color:var(--ink);padding:12px 26px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-bottom:4px solid var(--brand);position:sticky;top:0;z-index:5}
 .epmlogo{height:38px;width:auto}
 .proto{background:var(--deep);color:#d8f5b0;font-size:12px;text-align:center;padding:5px 10px}
@@ -96,26 +94,68 @@ input[type=range]{width:100%;accent-color:var(--brand)}
 .pill{margin:0 18px 16px;display:inline-block;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:#eef1ef;color:var(--ink2)}.pill.ok{background:var(--soft);color:var(--brand)}
 .nexo{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 10px}.nexo div{flex:1;min-width:120px;background:var(--soft);border-radius:12px;padding:12px}.nexo b{font-size:24px;display:block;color:var(--deep)}.nexo span{font-size:12px;color:var(--ink2)}.nexo .arrow{flex:none;min-width:0;background:none;font-size:22px;color:var(--brand);padding:0}
 .countries{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}.countries div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--ink2)}.countries b{display:block;color:var(--ink);font-size:14px}
+#login{position:fixed;inset:0;z-index:20;background:radial-gradient(900px 500px at 85% -10%,#1f7a3f 0,transparent 60%),linear-gradient(160deg,#06301a,#0d562d 60%,#007934);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;overflow:auto}
+#login .lg-logo{background:#fff;border-radius:16px;padding:10px 16px;display:flex;align-items:center;gap:12px;margin-bottom:22px}
+#login h1{font-size:34px;margin:0 0 6px;text-align:center;font-weight:800}
+#login p.sub{opacity:.85;margin:0 0 26px;text-align:center;max-width:620px}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(260px,360px));gap:18px}
+@media(max-width:700px){.roles{grid-template-columns:1fr}}
+.role{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.role .ic{font-size:34px}.role h2{margin:0;font-size:21px}.role ul{margin:0;padding-left:18px;font-size:13.5px;opacity:.9;line-height:1.55}
+.role select{color:#202020}
+.role button.go{margin-top:auto;border:0;border-radius:999px;padding:11px 16px;font:inherit;font-weight:800;cursor:pointer;background:#7ad400;color:#06301a}
+.role button.go:hover{filter:brightness(1.07)}
+.rolechip{display:flex;align-items:center;gap:8px;font-size:12.5px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 6px 5px 12px}
+.rolechip button{border:0;background:var(--soft);color:var(--deep);border-radius:999px;padding:5px 10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.act{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;cursor:pointer}
+.act input{width:18px;height:18px;accent-color:var(--brand)}.act .pts{margin-left:auto;color:var(--brand);font-weight:700;font-size:12.5px}
+.prog{height:12px;border-radius:999px;background:#edf1ee;overflow:hidden;margin:10px 0}.prog>div{height:100%;background:linear-gradient(90deg,#7ad400,#007934);transition:width .4s}
+.paybtn{border:0;background:var(--brand);color:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+.fchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.fchips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font:inherit;font-size:12.5px;cursor:pointer}
+.fchips button.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.fl{font-size:12px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.5px}
+.toast{opacity:0;position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:#06301a;color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;z-index:30;transition:transform .35s;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.preview{background:#efe7dd;border-radius:14px;padding:12px}.preview .msg{max-width:100%}
 </style>
 </head>
 <body>
+<div id="login">
+  <div class="lg-logo"><svg class="epmlogo" xmlns="http://www.w3.org/2000/svg" width="94" height="41.578" viewBox="0 0 94 41.578"><g transform="translate(-250 -63.932)"><path d="M912.259-76.025A7.022,7.022,0,0,1,905.2-83.1a7.013,7.013,0,0,1,7.061-7.017A7.16,7.16,0,0,1,919.45-83.1,7.17,7.17,0,0,1,912.259-76.025Zm-.06-18.354a11.288,11.288,0,0,0-11.3,10.827v20.063a2.391,2.391,0,0,0,2.392,2.392,2.349,2.349,0,0,0,2.375-2.418v-10.91a11.535,11.535,0,0,0,6.426,2.284,11.17,11.17,0,0,0,11.454-11.022A11.126,11.126,0,0,0,912.2-94.379Z" transform="translate(-626.667 166.606)" fill="#007934" fill-rule="evenodd"/><path d="M857.53-80.345a6.9,6.9,0,0,0,6.227,4.179,8.207,8.207,0,0,0,4.806-1.434c2.449-1.7,4.516,1.379,2.657,2.946a12.373,12.373,0,0,1-7.548,2.515,10.933,10.933,0,0,1-10.787-11.184,11.107,11.107,0,0,1,10.81-11.056,10.689,10.689,0,0,1,9.508,5.4c1.583,2.809,2.025,7.164-2.175,7.182H858.286c-1.2,0-.961.851-.756,1.456m6.316-10.133A7.007,7.007,0,0,0,857.7-86.77a.811.811,0,0,0,.792,1.22h10.668c.71,0,.834-.724.5-1.362A6.490,6.490,0,0,0,863.846-90.478Z" transform="translate(-602.885 166.608)" fill="#007934" fill-rule="evenodd"/><path d="M1023.084-106.665a3.771,3.771,0,0,0,3.773,3.772,3.771,3.771,0,0,0,3.771-3.772,3.771,3.771,0,0,0-3.771-3.771,3.772,3.772,0,0,0-3.773,3.771m-.378,0a4.145,4.145,0,0,1,4.146-4.144A4.144,4.144,0,0,1,1031-106.67a4.146,4.146,0,0,1-4.144,4.146A4.147,4.147,0,0,1,1022.706-106.67Z" transform="translate(-686.996 174.746)" fill="#007934" fill-rule="evenodd"/><path d="M1028.025-102.565h.559v-1.811h.619l1.046,1.811h.7l-1.164-1.874a1.1,1.1,0,0,0,1.007-1.085c0-.517-.267-1.15-1.316-1.150h-1.447Zm.559-3.621h.731c.44,0,.881.1.881.662s-.441.66-.881.66h-.731Z" transform="translate(-689.63 172.696)" fill="#007934" fill-rule="evenodd"/><path d="M966.514-78.892V-84.1a5.208,5.208,0,0,0-5.207-5.212A5.209,5.209,0,0,0,956.1-84.1v5.2a2.461,2.461,0,0,1-2.46,2.452,2.414,2.414,0,0,1-2.453-2.452l.024-4.834c0-7.166,5.292-10.64,10.053-10.64a9.589,9.589,0,0,1,7.643,3.652,9.845,9.845,0,0,1,7.660-3.650c5.978,0,10.424,5.148,10.657,11.112.209,5.351-1.940,14.282-13.362,18.755a2.427,2.427,0,0,1-3.191-2.441,2.549,2.549,0,0,1,1.991-2.354,13.294,13.294,0,0,0,9.940-14.310c-.481-3.262-2.407-5.645-5.910-5.7A5.213,5.213,0,0,0,971.3-84.1v5.214a2.387,2.387,0,0,1-2.4,2.440,2.356,2.356,0,0,1-2.389-2.441" transform="translate(-651.569 166.605)" fill="#7ad400" fill-rule="evenodd"/></g></svg><b style="color:#007934;font-size:18px">Mi Energía</b></div>
+  <h1>¿Cómo quieres entrar?</h1>
+  <p class="sub">Un mismo motor ICE, dos experiencias: la del hogar que quiere ahorrar y la de EPM que cuida el sistema durante El Niño.</p>
+  <div class="roles">
+    <div class="role"><div class="ic">👤</div><h2>Soy cliente</h2>
+      <ul><li>Mi ICE, mi factura y el pago por PSE</li><li>Mi asistente de WhatsApp y mi semáforo</li><li>Mis metas y el reto de mi barrio</li></ul>
+      <label style="font-size:12.5px;opacity:.85">Elige tu hogar (datos reales del reto)</label><select id="lgHome"></select>
+      <button class="go" onclick="enter('user')">Entrar como cliente →</button></div>
+    <div class="role"><div class="ic">🏢</div><h2>Soy EPM</h2>
+      <ul><li>Gemelo digital de la demanda</li><li>Tabla ICE, riesgo y estrategia ante El Niño</li><li>Centro de campañas por segmento</li><li>Vista transversal del Grupo EPM</li></ul>
+      <button class="go" onclick="enter('epm')">Entrar como EPM →</button></div>
+  </div>
+  <p class="muted" style="color:#cfe8d6;margin-top:18px">Prototipo · Hackatón Innóvate Grupo EPM 2026</p>
+</div>
+<div class="toast" id="toast"></div>
 <div class="proto">Prototipo de concepto para la <b>Hackatón Innóvate Grupo EPM 2026</b>. No es un servicio oficial de EPM.</div>
 <header>
   <div class="logo"><svg class="epmlogo" xmlns="http://www.w3.org/2000/svg" width="94" height="41.578" viewBox="0 0 94 41.578"><g transform="translate(-250 -63.932)"><path d="M912.259-76.025A7.022,7.022,0,0,1,905.2-83.1a7.013,7.013,0,0,1,7.061-7.017A7.16,7.16,0,0,1,919.45-83.1,7.17,7.17,0,0,1,912.259-76.025Zm-.06-18.354a11.288,11.288,0,0,0-11.3,10.827v20.063a2.391,2.391,0,0,0,2.392,2.392,2.349,2.349,0,0,0,2.375-2.418v-10.91a11.535,11.535,0,0,0,6.426,2.284,11.17,11.17,0,0,0,11.454-11.022A11.126,11.126,0,0,0,912.2-94.379Z" transform="translate(-626.667 166.606)" fill="#007934" fill-rule="evenodd"/><path d="M857.53-80.345a6.9,6.9,0,0,0,6.227,4.179,8.207,8.207,0,0,0,4.806-1.434c2.449-1.7,4.516,1.379,2.657,2.946a12.373,12.373,0,0,1-7.548,2.515,10.933,10.933,0,0,1-10.787-11.184,11.107,11.107,0,0,1,10.81-11.056,10.689,10.689,0,0,1,9.508,5.4c1.583,2.809,2.025,7.164-2.175,7.182H858.286c-1.2,0-.961.851-.756,1.456m6.316-10.133A7.007,7.007,0,0,0,857.7-86.77a.811.811,0,0,0,.792,1.22h10.668c.71,0,.834-.724.5-1.362A6.490,6.490,0,0,0,863.846-90.478Z" transform="translate(-602.885 166.608)" fill="#007934" fill-rule="evenodd"/><path d="M1023.084-106.665a3.771,3.771,0,0,0,3.773,3.772,3.771,3.771,0,0,0,3.771-3.772,3.771,3.771,0,0,0-3.771-3.771,3.772,3.772,0,0,0-3.773,3.771m-.378,0a4.145,4.145,0,0,1,4.146-4.144A4.144,4.144,0,0,1,1031-106.67a4.146,4.146,0,0,1-4.144,4.146A4.147,4.147,0,0,1,1022.706-106.67Z" transform="translate(-686.996 174.746)" fill="#007934" fill-rule="evenodd"/><path d="M1028.025-102.565h.559v-1.811h.619l1.046,1.811h.7l-1.164-1.874a1.1,1.1,0,0,0,1.007-1.085c0-.517-.267-1.15-1.316-1.150h-1.447Zm.559-3.621h.731c.44,0,.881.1.881.662s-.441.66-.881.66h-.731Z" transform="translate(-689.63 172.696)" fill="#007934" fill-rule="evenodd"/><path d="M966.514-78.892V-84.1a5.208,5.208,0,0,0-5.207-5.212A5.209,5.209,0,0,0,956.1-84.1v5.2a2.461,2.461,0,0,1-2.46,2.452,2.414,2.414,0,0,1-2.453-2.452l.024-4.834c0-7.166,5.292-10.64,10.053-10.64a9.589,9.589,0,0,1,7.643,3.652,9.845,9.845,0,0,1,7.660-3.650c5.978,0,10.424,5.148,10.657,11.112.209,5.351-1.940,14.282-13.362,18.755a2.427,2.427,0,0,1-3.191-2.441,2.549,2.549,0,0,1,1.991-2.354,13.294,13.294,0,0,0,9.940-14.310c-.481-3.262-2.407-5.645-5.910-5.7A5.213,5.213,0,0,0,971.3-84.1v5.214a2.387,2.387,0,0,1-2.4,2.440,2.356,2.356,0,0,1-2.389-2.441" transform="translate(-651.569 166.605)" fill="#7ad400" fill-rule="evenodd"/></g></svg>
 <div class="sep"></div><div><span class="pn">Mi Energía</span><small>Índice de Comportamiento Energético (ICE)</small></div></div>
+  <div class="rolechip"><span id="roleTxt"></span><button onclick="document.getElementById('login').classList.remove('hidden')">Cambiar perfil</button></div>
   <nav id="nav">
     <button data-v="inicio" class="on">🌐 Gemelo digital</button>
     <button data-v="wa">💬 WhatsApp</button>
     <button data-v="sem">🚦 Semáforo</button>
     <button data-v="hogar">🏠 Mi hogar</button>
+    <button data-v="metas">🌱 Mis metas</button>
     <button data-v="reto">🏆 Reto de barrio</button>
+    <button data-v="campanas">🚀 Campañas</button>
     <button data-v="epm">📊 Vista EPM · El Niño</button>
     <button data-v="grupo">🔗 Grupo EPM</button>
   </nav>
 </header>
 <main>
   <div class="bar" id="hhBar">
-    <span class="muted">Hogar</span><select id="hh"></select>
+    <span class="muted" id="hhLbl">Hogar</span><select id="hh"></select>
     <div class="chip" id="ninoBtn">☀️ Modo El Niño</div>
     <span class="muted">Datos reales del reto (22 hogares). ICE calculado en el notebook.</span>
   </div>
@@ -216,7 +256,43 @@ input[type=range]{width:100%;accent-color:var(--brand)}
     <div class="card c5"><h3>Día típico (kWh por hora)</h3><p class="hint">La franja naranja es la hora punta</p><svg id="hourly" viewBox="0 0 460 230" width="100%"></svg>
       <div class="legend"><span><i style="background:var(--brand)"></i>Hoy</span><span id="lgShift" class="hidden"><i style="background:var(--peak)"></i>Moviendo 30% de la punta</span></div></div>
     <div class="card c7"><h3>Portafolio sugerido</h3><p class="hint">Hasta 3 productos por hogar, justificados con datos, con ahorro mensual</p><div id="recs"></div></div>
-    <div class="card c5"><h3>Facturas</h3><p class="hint">Últimos periodos y estado de pago</p><table><thead><tr><th>Periodo</th><th class="num">kWh</th><th class="num">Valor</th><th>Estado</th></tr></thead><tbody id="bills"></tbody></table></div>
+    <div class="card c5"><h3>Facturas</h3><p class="hint">Últimos periodos y estado de pago</p><div id="payRow" class="hidden" style="margin-bottom:10px"><button class="paybtn" onclick="toast('🔒 Te llevaríamos a PSE para pagar de forma segura (simulación)')">Pagar por PSE</button></div><table><thead><tr><th>Periodo</th><th class="num">kWh</th><th class="num">Valor</th><th>Estado</th></tr></thead><tbody id="bills"></tbody></table></div>
+  </div>
+</section>
+
+<!-- ===== METAS (usuario) ===== -->
+<section id="v-metas" class="hidden">
+  <div class="grid">
+    <div class="card c7"><h3>Mis acciones verdes 🌱</h3><p class="hint">Marca lo que ya haces en casa. Cada acción suma puntos al reto y sube tu subíndice de estabilidad.</p>
+      <div id="acts"></div><div class="prog"><div id="actProg"></div></div><div class="muted" id="actTxt"></div></div>
+    <div class="card c5"><h3>Mi meta del mes</h3><p class="hint">Calculada con tu propio consumo, no con el de otros hogares</p>
+      <div id="goal"></div></div>
+  </div>
+</section>
+
+<!-- ===== CAMPAÑAS (EPM) ===== -->
+<section id="v-campanas" class="hidden">
+  <div class="grid">
+    <div class="card c5">
+      <h3>Centro de campañas</h3><p class="hint">Elige a quién llegar y qué hacer. El impacto se calcula con el ICE de cada hogar.</p>
+      <div class="fl">Segmento ICE</div><div class="fchips" data-f="segmento"></div>
+      <div class="fl">Nivel de consumo</div><div class="fchips" data-f="perfil"></div>
+      <div class="fl">Patrón de uso</div><div class="fchips" data-f="patron"></div>
+      <div class="fl">Señales</div><div class="fchips" data-f="flag"></div>
+      <div class="fl">Acción</div><div class="fchips" id="accion"></div>
+      <button class="paybtn" id="launch" style="margin-top:6px">🚀 Lanzar campaña</button>
+    </div>
+    <div class="card c7">
+      <div class="grid" style="gap:12px">
+        <div class="kpi c4"><div class="l">Hogares objetivo</div><div class="v" id="cN"></div><div class="d" id="cN2"></div></div>
+        <div class="kpi c4"><div class="l">MW liberados en punta</div><div class="v" id="cMw"></div><div class="d" id="cResp"></div></div>
+        <div class="kpi c4"><div class="l">Ahorro para los hogares</div><div class="v" id="cCop"></div><div class="d">al mes, proyectado</div></div>
+      </div>
+      <h3 style="margin-top:16px">Vista previa del mensaje</h3>
+      <div class="preview" id="cPrev"></div>
+      <h3 style="margin-top:16px">Hogares de la muestra en la campaña</h3>
+      <table><thead><tr><th>Hogar</th><th>Nivel</th><th>Segmento</th><th class="num">ICE</th><th class="num">kW movibles</th></tr></thead><tbody id="cTbl"></tbody></table>
+    </div>
   </div>
 </section>
 
@@ -389,7 +465,7 @@ function renderHogar(){
   const max=Math.ceil(Math.max(...m.map(x=>x[1]),SUBS)*1.15/50)*50;axisY(s,L,L+W,max,Hh,T);const bw=W/m.length;
   m.forEach(([mm,v],i)=>{const hh=v/max*Hh,xx=L+i*bw+bw*.18,w=bw*.64;el('path',{d:bar(xx,T+Hh-hh,w,T+Hh),fill:v>SUBS?'#2f9e5f':'#9fd6b5'},s);
     const r=el('rect',{x:L+i*bw,y:T,width:bw,height:Hh,fill:'transparent'},s);r.onmousemove=e=>showTip(e,`<b>${mesTxt(mm)}</b><br>${fmt(v,1)} kWh · ≈ ${cop(v*h.tarifa)}`);r.onmouseleave=hideTip;
-    el('text',{x:L+i*bw+bw/2,y:T+Hh+16,'text-anchor':'middle','font-size':10.5,fill:'#666666'},s).textContent=mesTxt(mm)});
+    if(m.length<=12||i%2===0)el('text',{x:L+i*bw+bw/2,y:T+Hh+16,'text-anchor':'middle','font-size':10.5,fill:'#666666'},s).textContent=mesTxt(mm)});
   const ys=T+Hh-SUBS/max*Hh;el('line',{x1:L,x2:L+W,y1:ys,y2:ys,stroke:'#8a9a90','stroke-width':1.5,'stroke-dasharray':'5 4'},s);
   const lb=el('text',{x:L+4,y:ys-5,'font-size':11,fill:'#202020','font-weight':600,stroke:'#fff','stroke-width':3,'paint-order':'stroke'},s);lb.textContent='Subsistencia 130 kWh';
   // horaria
@@ -414,7 +490,7 @@ const retoPts=id=>Math.round(retoPct(id)*1000);
 const retoRank=()=>[...IDS].sort((a,b)=>retoPts(b)-retoPts(a));
 function renderReto(){
   const R=retoRank();
-  document.getElementById('rank').innerHTML=R.map((id,i)=>`<tr style="${id===st.h?'background:#eef8f2':''}"><td>${i<3?['🥇','🥈','🥉'][i]:i+1}</td><td>${id}</td><td>${badge(NIVEL[H[id].perfil][1]+' '+H[id].perfil,NIVEL[H[id].perfil][0])}</td><td class="num">${H[id].ICE}</td><td class="num">${fmt(retoKwh(id),1)}</td><td class="num">${fmt(retoPct(id)*100,1)}%</td><td class="num">${fmt(retoPts(id))}</td><td class="num">${cop(retoPts(id)*10)}</td></tr>`).join('');
+  document.getElementById('rank').innerHTML=R.map((id,i)=>`<tr style="${id===st.h?'background:#eef8f2;font-weight:700':''}"><td>${i<3?['🥇','🥈','🥉'][i]:i+1}</td><td>${role==='user'?(id===st.h?'Tú ('+id+')':'Vecino '+(i+1)):id}</td><td>${badge(NIVEL[H[id].perfil][1]+' '+H[id].perfil,NIVEL[H[id].perfil][0])}</td><td class="num">${H[id].ICE}</td><td class="num">${fmt(retoKwh(id),1)}</td><td class="num">${fmt(retoPct(id)*100,1)}%</td><td class="num">${fmt(retoPts(id))}</td><td class="num">${cop(retoPts(id)*10)}</td></tr>`).join('');
   document.getElementById('retoTot').textContent=cop(R.reduce((s,id)=>s+retoPts(id)*10,0))+' / mes';
 }
 
@@ -435,7 +511,7 @@ function renderEpm(){
     el('rect',{x:L,y,width:Math.max(w,2),height:bh,rx:4,fill:SEG[sg]},s);el('text',{x:L+w+6,y:y+bh/2+4,'font-size':12,fill:'#666666'},s).textContent=`${cnt[i]} (${fmt(cnt[i]/n*100)}%)`;});
   const prio=cnt[0]+cnt[1];document.getElementById('ph2').textContent=`${prio} de ${n} hogares (${fmt(prio/n*100)}%), es decir ≈ ${fmt(Math.round(prio/n*N*a))} semáforos con la adopción elegida. Se prioriza por ICE bajo y kW movibles en punta.`;
 }
-window.show=show;window.goHome=id=>{st.h=id;sel.value=id;show('hogar')};
+window.show=show;window.enter=enter;window.goHome=id=>{st.h=id;sel.value=id;show('hogar')};
 
 // ===== GEMELO DIGITAL =====
 const ADOP=0.25, NH=1e6;
@@ -540,13 +616,73 @@ function renderGrupo(){
   document.getElementById('countries').innerHTML=[['🇨🇴','Colombia','EPM, CHEC, EDEQ, ESSA, CENS'],['🇬🇹','Guatemala','EEGSA'],['🇸🇻','El Salvador','DELSUR'],['🇵🇦','Panamá','ENSA'],['🇨🇱','Chile','Aguas de Antofagasta (módulo de agua)']].map(([f,c,e])=>`<div><b>${f} ${c}</b>${e}</div>`).join('');
 }
 
+// ===== PERFILES =====
+const ROLES={user:{views:['hogar','wa','sem','metas','reto'],home:'hogar',label:'👤 Cliente'},epm:{views:['inicio','epm','campanas','hogar','grupo'],home:'inicio',label:'🏢 EPM'}};
+let role=null;
+function toast(t){const e=document.getElementById('toast');e.innerHTML=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),3200)}
+function enter(r){
+  role=r;document.getElementById('login').classList.add('hidden');
+  if(r==='user'){st.h=document.getElementById('lgHome').value;sel.value=st.h}
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('hidden',!ROLES[r].views.includes(b.dataset.v)));
+  const hb=document.querySelector('#nav button[data-v="hogar"]');hb.textContent=r==='user'?'🏠 Mi hogar':'🗂️ Ficha cliente';
+  document.getElementById('roleTxt').innerHTML=r==='user'?`👤 Cliente · <b>${st.h}</b>`:'🏢 Plataforma EPM';
+  sel.disabled=r==='user';sel.style.display=r==='user'?'none':'';document.getElementById('hhLbl').textContent=r==='user'?`Tu hogar: ${st.h}`:'Cliente';
+  document.getElementById('payRow').classList.toggle('hidden',r!=='user');
+  show(ROLES[r].home);
+}
+// metas
+const ACTS=['Desconecto cargadores y equipos en espera','Lavo con carga completa y fuera de 6 a 9 p. m.','Uso la ducha eléctrica menos de 5 minutos','Seco la ropa al sol','Apago luces en espacios vacíos','Reviso el empaque de la nevera'];
+const done={};
+function renderMetas(){
+  const set=done[st.h]=done[st.h]||new Set();
+  document.getElementById('acts').innerHTML=ACTS.map((a,i)=>`<label class="act"><input type="checkbox" data-i="${i}" ${set.has(i)?'checked':''}>${a}<span class="pts">+20 pts</span></label>`).join('');
+  document.querySelectorAll('#acts input').forEach(c=>c.onchange=()=>{const i=+c.dataset.i;c.checked?set.add(i):set.delete(i);renderMetas()});
+  const n=set.size;document.getElementById('actProg').style.width=(n/ACTS.length*100)+'%';
+  document.getElementById('actTxt').textContent=`${n} de ${ACTS.length} acciones · ${n*20} puntos · Nivel: ${n>=5?'Guardián del agua y la energía 🏆':n>=3?'Hogar consciente':'Explorador'}`;
+  const h=H[st.h],meta=h.kwh_mes*.92,p=h.portafolio[0];
+  document.getElementById('goal').innerHTML=`<div class="kpi"><div class="l">Consumir menos de</div><div class="v">${fmt(meta)} kWh</div><div class="d">8% menos que tu promedio (${fmt(h.kwh_mes)} kWh) · ahorras ≈ ${cop(h.kwh_mes*.08*h.tarifa)}</div></div>
+   <div class="rec" style="margin-top:12px"><div class="ico">${icoFor(p.producto)}</div><div><b>Tu mejor jugada</b><p>${p.producto}: −${fmt(p.kwh_mes)} kWh · ${cop(p.cop_mes)}/mes</p></div></div>
+   <div class="rec"><div class="ico">🌙</div><div><b>Hora Verde</b><p>Mueve ${fmt(h.kw_evitable*30,1)} kWh al mes fuera de 6 a 9 p. m. y suma ${fmt(retoPts(st.h))} puntos.</p></div></div>`;
+}
+// campañas
+const CF={segmento:['Crítico','En riesgo','Estable','Ejemplar'],perfil:['Eficiente','Moderado','Medio','Extremo'],patron:['Pico nocturno','Diurno (en casa)','Equilibrado','Carga base alta'],flag:['Riesgo por alza','Motor o nevera','Prosumidor solar']};
+const ACC={wa:{n:'💬 Alerta WhatsApp de hora punta',resp:.30},sem:{n:'🚦 Entregar semáforo',resp:.70},hv:{n:'🏆 Activar Horas Verdes',resp:.50},pago:{n:'🧾 Acuerdo de pago / Prepago',resp:0}};
+const cf={segmento:new Set(['Crítico','En riesgo']),perfil:new Set(),patron:new Set(),flag:new Set()};let acc='wa';
+function camTargets(){return IDS.filter(id=>{const h=H[id];
+  const ok=(k,v)=>cf[k].size===0||cf[k].has(v);
+  const fl=cf.flag.size===0||[...cf.flag].some(f=>f==='Riesgo por alza'?h.riesgo_alza:f==='Motor o nevera'?(h.senales.senal_motor||h.senales.senal_base_alta):h.senales.senal_solar);
+  return ok('segmento',h.segmento)&&ok('perfil',h.perfil)&&ok('patron',h.patron)&&fl})}
+function renderCampanas(){
+  document.querySelectorAll('#v-campanas .fchips[data-f]').forEach(box=>{const k=box.dataset.f;box.innerHTML=CF[k].map(v=>`<button class="${cf[k].has(v)?'on':''}">${v}</button>`).join('');
+    box.querySelectorAll('button').forEach(b=>b.onclick=()=>{cf[k].has(b.textContent)?cf[k].delete(b.textContent):cf[k].add(b.textContent);renderCampanas()})});
+  const A=document.getElementById('accion');A.innerHTML=Object.entries(ACC).map(([k,a])=>`<button data-k="${k}" class="${acc===k?'on':''}">${a.n}</button>`).join('');
+  A.querySelectorAll('button').forEach(b=>b.onclick=()=>{acc=b.dataset.k;renderCampanas()});
+  const T=camTargets(),n=IDS.length,scale=1e6/n;
+  const mw=T.reduce((s,id)=>s+H[id].kw_evitable,0)*ACC[acc].resp*scale/1000;
+  const copm=T.reduce((s,id)=>s+(acc==='pago'?0:H[id].kw_evitable*30*ACC[acc].resp*H[id].tarifa)+(acc==='pago'?H[id].portafolio.find(p=>p.producto.startsWith('Energía Prepago'))?.cop_mes||0:0),0)*scale;
+  document.getElementById('cN').textContent=fmt(Math.round(T.length*scale));
+  document.getElementById('cN2').textContent=`${T.length} de ${n} hogares de la muestra, proyectado a 1.000.000`;
+  document.getElementById('cMw').textContent=acc==='pago'?'—':fmt(mw,1)+' MW';
+  document.getElementById('cResp').textContent=acc==='pago'?'Objetivo: reducir la mora':`Respuesta supuesta: ${ACC[acc].resp*100}% de la carga movible`;
+  document.getElementById('cCop').textContent='$'+fmt(copm/1e6,1)+' M';
+  const ex=T[0]?H[T[0]]:null;
+  const msg={wa:'🔔 *Son las 5:30 p. m.* Entre 6 y 9 p. m. la energía está en su punto más alto. Si aplazas lavadora y plancha ayudas a cuidar los embalses. ¿Te recuerdo a las 9?',
+    sem:'🚦 *¡Tu semáforo Mi Energía va en camino!* Lo instalamos junto a tu nevera sin costo. Rojo = hora punta, verde = adelante.',
+    hv:'🏆 *Arrancan las Horas Verdes de El Niño.* Cada kWh que muevas fuera de 6 a 9 p. m. suma puntos y descuento en tu factura.',
+    pago:'🧾 *Queremos ayudarte con tu factura.* Te ofrecemos un acuerdo de pago o Energía Prepago para que controles tu gasto día a día.'}[acc];
+  document.getElementById('cPrev').innerHTML=`<div class="msg">${msg.replace(/\*(.+?)\*/g,'<b>$1</b>')}<span class="t">17:30</span></div>`;
+  document.getElementById('cTbl').innerHTML=T.length?T.map(id=>{const h=H[id];return `<tr style="cursor:pointer" onclick="goHome('${id}')"><td><b>${id}</b></td><td>${NIVEL[h.perfil][1]} ${h.perfil}</td><td>${badge(h.segmento,SEG[h.segmento])}</td><td class="num">${h.ICE}</td><td class="num">${fmt(h.kw_evitable,3)}</td></tr>`}).join(''):'<tr><td colspan="5" class="muted">Ningún hogar cumple todos los filtros.</td></tr>';
+  document.getElementById('launch').onclick=()=>toast(`✅ Campaña <b>${ACC[acc].n}</b> programada para ${fmt(Math.round(T.length*scale))} hogares${acc==='pago'?'':` · ${fmt(mw,1)} MW esperados en punta`}`);
+}
+
 // ===== navegación =====
-function renderAll(){renderWA();renderSem();renderHogar();renderReto();renderEpm();renderGrupo();renderTwin()}
-function show(v){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));['inicio','wa','sem','hogar','reto','epm','grupo'].forEach(x=>document.getElementById('v-'+x).classList.toggle('hidden',x!==v));document.getElementById('hhBar').classList.toggle('hidden',['epm','inicio','grupo'].includes(v));window.scrollTo(0,0);renderAll()}
+function renderAll(){renderWA();renderSem();renderHogar();renderReto();renderEpm();renderGrupo();renderTwin();renderMetas();renderCampanas()}
+function show(v){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));['inicio','wa','sem','hogar','metas','reto','epm','grupo','campanas'].forEach(x=>document.getElementById('v-'+x).classList.toggle('hidden',x!==v));document.getElementById('hhBar').classList.toggle('hidden',['epm','inicio','grupo','campanas'].includes(v));window.scrollTo(0,0);renderAll()}
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 sel.onchange=()=>{st.h=sel.value;renderAll()};
 document.getElementById('ninoBtn').onclick=e=>{st.nino=!st.nino;e.currentTarget.classList.toggle('on',st.nino);renderAll()};
 document.getElementById('hour').oninput=renderSem;document.getElementById('adop').oninput=renderEpm;document.getElementById('scale').onchange=renderEpm;
+IDS.forEach(id=>{const o=document.createElement('option');o.value=id;o.textContent=`${id} · ICE ${H[id].ICE} · ${H[id].perfil}`;document.getElementById('lgHome').appendChild(o)});
 renderAll();
 </script>
 </body>
