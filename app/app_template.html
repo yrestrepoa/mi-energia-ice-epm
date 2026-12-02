@@ -117,6 +117,21 @@ input[type=range]{width:100%;accent-color:var(--brand)}
 .toast{opacity:0;position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:#06301a;color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;z-index:30;transition:transform .35s;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .preview{background:#efe7dd;border-radius:14px;padding:12px}.preview .msg{max-width:100%}
+.wa-in{display:flex;gap:6px;padding:8px;background:#f0f0f0;border-top:1px solid #ddd}
+.wa-in input{flex:1;border:0;border-radius:18px;padding:9px 12px;font:inherit;font-size:13px}
+.wa-in button{border:0;border-radius:50%;width:36px;height:36px;background:#075e54;color:#fff;cursor:pointer;font-size:15px}
+.wa-in button.rec{background:#e53935}
+.house-wrap{background:linear-gradient(180deg,#eaf6ee,#fff);border-radius:16px}
+.appl{cursor:pointer}
+@keyframes glowp{0%,100%{opacity:.25}50%{opacity:.75}}
+.hot{animation:glowp 1.2s ease-in-out infinite}
+.ninobox{border-radius:16px;padding:14px 16px;background:#fff4ec;border:1px solid #f6c3a5;color:#7a3410;font-size:13.5px}
+.climate{background:#eef6fb;border:1px solid #cfe3f2;border-radius:14px;padding:14px 16px;font-size:13.5px;color:#123a55}
+.climate b{color:#0b3550}
+.intens button{min-width:96px}
+.bigbtn{border:0;border-radius:16px;padding:16px 20px;font:inherit;font-size:17px;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#f47230,#c62828);color:#fff;box-shadow:0 8px 22px rgba(198,40,40,.3);width:100%}
+.bigbtn.off{background:linear-gradient(135deg,#007934,#7ad400);box-shadow:0 8px 22px rgba(0,121,52,.3)}
+.ubanner{display:none;margin-bottom:14px}.ubanner.show{display:block}
 </style>
 </head>
 <body>
@@ -143,9 +158,13 @@ input[type=range]{width:100%;accent-color:var(--brand)}
   <div class="rolechip"><span id="roleTxt"></span><button onclick="document.getElementById('login').classList.remove('hidden')">Cambiar perfil</button></div>
   <nav id="nav">
     <button data-v="inicio" class="on">🌐 Gemelo digital</button>
-    <button data-v="wa">💬 WhatsApp</button>
-    <button data-v="sem">🚦 Semáforo</button>
     <button data-v="hogar">🏠 Mi hogar</button>
+    <button data-v="wa">🤖 Asistente</button>
+    <button data-v="casa">🏡 Mi casa 3D</button>
+    <button data-v="sem">🚦 Semáforo</button>
+    <button data-v="huella">🌎 Mi huella</button>
+    <button data-v="nino">☀️ Simulador El Niño</button>
+    
     <button data-v="metas">🌱 Mis metas</button>
     <button data-v="reto">🏆 Reto de barrio</button>
     <button data-v="campanas">🚀 Campañas</button>
@@ -195,9 +214,10 @@ input[type=range]{width:100%;accent-color:var(--brand)}
   <div class="grid">
     <div class="c5" style="grid-column:span 5"><div class="phone"><div class="screen">
       <div class="wa-top"><div class="av"><svg xmlns="http://www.w3.org/2000/svg" width="94" height="41.578" viewBox="0 0 94 41.578"><g transform="translate(-250 -63.932)"><path d="M912.259-76.025A7.022,7.022,0,0,1,905.2-83.1a7.013,7.013,0,0,1,7.061-7.017A7.16,7.16,0,0,1,919.45-83.1,7.17,7.17,0,0,1,912.259-76.025Zm-.06-18.354a11.288,11.288,0,0,0-11.3,10.827v20.063a2.391,2.391,0,0,0,2.392,2.392,2.349,2.349,0,0,0,2.375-2.418v-10.91a11.535,11.535,0,0,0,6.426,2.284,11.17,11.17,0,0,0,11.454-11.022A11.126,11.126,0,0,0,912.2-94.379Z" transform="translate(-626.667 166.606)" fill="#007934" fill-rule="evenodd"/><path d="M857.53-80.345a6.9,6.9,0,0,0,6.227,4.179,8.207,8.207,0,0,0,4.806-1.434c2.449-1.7,4.516,1.379,2.657,2.946a12.373,12.373,0,0,1-7.548,2.515,10.933,10.933,0,0,1-10.787-11.184,11.107,11.107,0,0,1,10.81-11.056,10.689,10.689,0,0,1,9.508,5.4c1.583,2.809,2.025,7.164-2.175,7.182H858.286c-1.2,0-.961.851-.756,1.456m6.316-10.133A7.007,7.007,0,0,0,857.7-86.77a.811.811,0,0,0,.792,1.22h10.668c.71,0,.834-.724.5-1.362A6.490,6.490,0,0,0,863.846-90.478Z" transform="translate(-602.885 166.608)" fill="#007934" fill-rule="evenodd"/><path d="M1023.084-106.665a3.771,3.771,0,0,0,3.773,3.772,3.771,3.771,0,0,0,3.771-3.772,3.771,3.771,0,0,0-3.771-3.771,3.772,3.772,0,0,0-3.773,3.771m-.378,0a4.145,4.145,0,0,1,4.146-4.144A4.144,4.144,0,0,1,1031-106.67a4.146,4.146,0,0,1-4.144,4.146A4.147,4.147,0,0,1,1022.706-106.67Z" transform="translate(-686.996 174.746)" fill="#007934" fill-rule="evenodd"/><path d="M1028.025-102.565h.559v-1.811h.619l1.046,1.811h.7l-1.164-1.874a1.1,1.1,0,0,0,1.007-1.085c0-.517-.267-1.15-1.316-1.150h-1.447Zm.559-3.621h.731c.44,0,.881.1.881.662s-.441.66-.881.66h-.731Z" transform="translate(-689.63 172.696)" fill="#007934" fill-rule="evenodd"/><path d="M966.514-78.892V-84.1a5.208,5.208,0,0,0-5.207-5.212A5.209,5.209,0,0,0,956.1-84.1v5.2a2.461,2.461,0,0,1-2.46,2.452,2.414,2.414,0,0,1-2.453-2.452l.024-4.834c0-7.166,5.292-10.64,10.053-10.64a9.589,9.589,0,0,1,7.643,3.652,9.845,9.845,0,0,1,7.660-3.650c5.978,0,10.424,5.148,10.657,11.112.209,5.351-1.940,14.282-13.362,18.755a2.427,2.427,0,0,1-3.191-2.441,2.549,2.549,0,0,1,1.991-2.354,13.294,13.294,0,0,0,9.940-14.310c-.481-3.262-2.407-5.645-5.910-5.7A5.213,5.213,0,0,0,971.3-84.1v5.214a2.387,2.387,0,0,1-2.4,2.440,2.356,2.356,0,0,1-2.389-2.441" transform="translate(-651.569 166.605)" fill="#7ad400" fill-rule="evenodd"/></g></svg>
-</div><div><b>Mi Energía EPM</b><small>Cuenta de empresa verificada</small></div></div>
+</div><div><b>Mi Energía EPM</b><small>Asistente con IA · cuenta verificada</small></div></div>
       <div class="wa-body" id="waBody"></div>
       <div class="wa-q" id="waQ"></div>
+      <div class="wa-in" id="waIn"><input id="waTxt" placeholder="Pregúntame: ¿por qué subió mi factura?"><button id="waMic" title="Dictar">🎙️</button><button id="waVoice" data-on="0" title="Leer en voz alta">🔈</button><button id="waSend">➤</button></div>
     </div></div></div>
     <div class="card c7">
       <h3>Fase 1 · Asistente por WhatsApp para todos los hogares</h3>
@@ -235,6 +255,7 @@ input[type=range]{width:100%;accent-color:var(--brand)}
 
 <!-- ===== MI HOGAR ===== -->
 <section id="v-hogar" class="hidden">
+  <div class="ubanner" id="uBanner"></div>
   <div class="grid">
     <div class="card c4" style="text-align:center">
       <h3 style="text-align:left">ICE del hogar</h3><p class="hint" style="text-align:left">Índice de Comportamiento Energético, de 0 a 100</p>
@@ -292,6 +313,69 @@ input[type=range]{width:100%;accent-color:var(--brand)}
       <div class="preview" id="cPrev"></div>
       <h3 style="margin-top:16px">Hogares de la muestra en la campaña</h3>
       <table><thead><tr><th>Hogar</th><th>Nivel</th><th>Segmento</th><th class="num">ICE</th><th class="num">kW movibles</th></tr></thead><tbody id="cTbl"></tbody></table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SIMULADOR EL NIÑO (EPM) ===== -->
+<section id="v-nino" class="hidden">
+  <div class="grid">
+    <div class="card c4">
+      <h3>Simulador "Botón El Niño"</h3><p class="hint">Elige la intensidad y mira cómo responde el sistema con Mi Energía</p>
+      <div class="fl">Intensidad del fenómeno</div><div class="fchips intens" id="nIntens"></div>
+      <div class="fl" style="margin-top:6px">Adopción del programa <b id="nAdopV"></b></div><input type="range" id="nAdop" min="5" max="60" value="25">
+      <button class="bigbtn" id="nBtn" style="margin-top:14px"></button>
+      <p class="muted" style="margin-top:10px">Al activarlo, los clientes ven la alerta de Horas Verdes en su asistente y en Mi hogar.</p>
+    </div>
+    <div class="card c8">
+      <div class="grid" style="gap:12px">
+        <div class="kpi c3"><div class="l">Embalses al inicio</div><div class="v" id="nEmb"></div><div class="d">supuesto por intensidad</div></div>
+        <div class="kpi c3"><div class="l">MW liberados en punta</div><div class="v" id="nMw"></div><div class="d" id="nResp"></div></div>
+        <div class="kpi c3"><div class="l">Alza tarifaria supuesta</div><div class="v" id="nAlza"></div><div class="d">sobre la factura actual</div></div>
+        <div class="kpi c3"><div class="l">Clientes en riesgo</div><div class="v" id="nRisk"></div><div class="d" id="nRiskD"></div></div>
+      </div>
+      <h3 style="margin-top:16px">Agua que se queda en los embalses, mes a mes</h3>
+      <p class="hint">Millones de m³ acumulados gracias al ahorro de los hogares del programa. Supuesto: 1 m³ turbinado ≈ 1,96 kWh.</p>
+      <svg id="nChart" viewBox="0 0 720 230" width="100%"></svg>
+            <div class="grid" style="gap:12px;margin-top:10px">
+        <div class="kpi c4"><div class="l">Agua que se conserva</div><div class="v" id="nM3"></div></div>
+        <div class="kpi c4"><div class="l">Energía ahorrada</div><div class="v" id="nGwh"></div></div>
+        <div class="kpi c4"><div class="l">CO₂ evitado (térmicas)</div><div class="v" id="nCo2"></div><div class="d">0,40 kg/kWh marginal en El Niño (supuesto)</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CASA 3D (cliente) ===== -->
+<section id="v-casa" class="hidden">
+  <div class="grid">
+    <div class="card c8 house-wrap">
+      <h3>Gemelo 3D de mi casa</h3><p class="hint">Inferido desde tu medidor: cada aparato se ilumina según su consumo estimado a esa hora. Haz clic en uno.</p>
+      <svg id="house" viewBox="0 0 760 440" width="100%"></svg>
+      <div style="display:flex;align-items:center;gap:10px"><span class="muted">Hora</span><input type="range" id="hHour" min="0" max="23" value="19"><b id="hHourL" style="min-width:52px"></b></div>
+    </div>
+    <div class="card c4">
+      <h3>¿Qué consume más en mi casa?</h3><p class="hint">Estimación mensual a partir de las señales NILM. No son lecturas de cada aparato.</p>
+      <div id="hBreak"></div>
+      <div id="hPick" class="rec" style="margin-top:12px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MI HUELLA (cliente) ===== -->
+<section id="v-huella" class="hidden">
+  <div class="grid">
+    <div class="card c12 climate">
+      <b>¿Qué tiene que ver mi energía con El Niño?</b> El Niño es un ciclo natural del océano Pacífico: no lo causa el CO₂. Pero el calentamiento global, impulsado por las emisiones, puede hacer más intensos sus efectos: más calor, sequías más fuertes y embalses más bajos. Y cuando llueve menos, el país enciende plantas térmicas, así que <b>cada kWh que usas en El Niño emite cerca de 3 veces más CO₂</b>. Ahorrar energía protege el agua hoy y el clima mañana.
+    </div>
+    <div class="card c4 kpi"><div class="l">Mi huella eléctrica</div><div class="v" id="cfNow"></div><div class="d" id="cfNowD"></div></div>
+    <div class="card c4 kpi"><div class="l">La misma energía en El Niño</div><div class="v" id="cfNino" style="color:#c62828"></div><div class="d">con más generación térmica (0,40 kg/kWh, supuesto)</div></div>
+    <div class="card c4 kpi"><div class="l">Frente al promedio del barrio</div><div class="v" id="cfCmp"></div><div class="d" id="cfCmpD"></div></div>
+    <div class="card c6"><h3>Acciones para bajar mi huella</h3><p class="hint">Calculadas con tu consumo real, en kg de CO₂ al mes durante El Niño</p><div id="cfActs"></div></div>
+    <div class="card c6"><h3>Bosque del barrio 🌳</h3><p class="hint">Cada 10 kg de CO₂ evitados hacen crecer un árbol virtual. Propuesta: cada 100 árboles virtuales se convierten en una siembra real con aliados del Grupo EPM.</p>
+      <div style="display:flex;align-items:center;gap:10px"><span class="muted">Meses de El Niño</span><input type="range" id="fMes" min="1" max="6" value="3"><b id="fMesL"></b></div>
+      <svg id="forest" viewBox="0 0 560 220" width="100%"></svg>
+      <div class="grid" style="gap:10px"><div class="kpi c6"><div class="l">Mis árboles</div><div class="v" id="fMine" style="color:#007934"></div></div><div class="kpi c6"><div class="l">Árboles del barrio</div><div class="v" id="fAll"></div><div class="d" id="fAllD"></div></div></div>
     </div>
   </div>
 </section>
@@ -617,7 +701,7 @@ function renderGrupo(){
 }
 
 // ===== PERFILES =====
-const ROLES={user:{views:['hogar','wa','sem','metas','reto'],home:'hogar',label:'👤 Cliente'},epm:{views:['inicio','epm','campanas','hogar','grupo'],home:'inicio',label:'🏢 EPM'}};
+const ROLES={user:{views:['hogar','wa','casa','huella','sem','metas','reto'],home:'hogar',label:'👤 Cliente'},epm:{views:['inicio','nino','epm','campanas','hogar','grupo'],home:'inicio',label:'🏢 EPM'}};
 let role=null;
 function toast(t){const e=document.getElementById('toast');e.innerHTML=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),3200)}
 function enter(r){
@@ -627,7 +711,7 @@ function enter(r){
   const hb=document.querySelector('#nav button[data-v="hogar"]');hb.textContent=r==='user'?'🏠 Mi hogar':'🗂️ Ficha cliente';
   document.getElementById('roleTxt').innerHTML=r==='user'?`👤 Cliente · <b>${st.h}</b>`:'🏢 Plataforma EPM';
   sel.disabled=r==='user';sel.style.display=r==='user'?'none':'';document.getElementById('hhLbl').textContent=r==='user'?`Tu hogar: ${st.h}`:'Cliente';
-  document.getElementById('payRow').classList.toggle('hidden',r!=='user');
+  document.getElementById('payRow').classList.toggle('hidden',r!=='user');document.getElementById('ninoBtn').classList.toggle('hidden',r==='user');
   show(ROLES[r].home);
 }
 // metas
@@ -675,13 +759,149 @@ function renderCampanas(){
   document.getElementById('launch').onclick=()=>toast(`✅ Campaña <b>${ACC[acc].n}</b> programada para ${fmt(Math.round(T.length*scale))} hogares${acc==='pago'?'':` · ${fmt(mw,1)} MW esperados en punta`}`);
 }
 
+// ===== SIMULADOR EL NIÑO =====
+const INT={Neutral:{emb:72,alza:0,resp:.30,ah:.05},Débil:{emb:62,alza:8,resp:.35,ah:.07},Moderado:{emb:50,alza:15,resp:.45,ah:.09},Fuerte:{emb:38,alza:25,resp:.55,ah:.12}};
+let nInt='Moderado';
+const CO2N=0.40;
+function riskAt(alza){return IDS.filter(id=>{const h=H[id];return h.riesgo_alza||(alza>=15&&h.perfil==='Extremo'&&h.p_mora>.28)||(alza>=25&&['Medio','Extremo'].includes(h.perfil)&&h.p_mora>.3)})}
+function renderNino(){
+  const P=INT[nInt],a=+document.getElementById('nAdop').value/100,n=IDS.length,k=NH*a/n;
+  document.getElementById('nAdopV').textContent=Math.round(a*100)+'%';
+  const box=document.getElementById('nIntens');box.innerHTML=Object.keys(INT).map(x=>`<button class="${x===nInt?'on':''}">${x}</button>`).join('');
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{nInt=b.textContent;renderNino()});
+  const btn=document.getElementById('nBtn');btn.textContent=st.nino?'⏹ Desactivar El Niño':'☀️ Activar El Niño';btn.classList.toggle('off',st.nino);
+  btn.onclick=()=>{st.nino=!st.nino;document.getElementById('ninoBtn').classList.toggle('on',st.nino);renderAll();toast(st.nino?`☀️ El Niño <b>${nInt}</b> activado: ${fmt(Math.round(IDS.length*NH/IDS.length))} clientes reciben la alerta de Horas Verdes`:'Operación normal restablecida')};
+  document.getElementById('nEmb').textContent=P.emb+'%';
+  const mw=IDS.reduce((s,i)=>s+H[i].kw_evitable/.3*P.resp*.3,0)*k/1000*(P.resp/.3);
+  document.getElementById('nMw').textContent=fmt(IDS.reduce((s,i)=>s+H[i].kw_evitable,0)*(P.resp/.3)*k/1000,1)+' MW';
+  document.getElementById('nResp').textContent=`respuesta supuesta ${Math.round(P.resp*100)}% de la carga movible`;
+  document.getElementById('nAlza').textContent='+'+P.alza+'%';
+  const R=riskAt(P.alza);document.getElementById('nRisk').textContent=fmt(Math.round(R.length/n*NH));document.getElementById('nRiskD').textContent=`${R.length} de ${n} hogares de la muestra`;
+  const kwhM=IDS.reduce((s,i)=>s+H[i].kwh_mes,0)*P.ah*k;
+  const m3=[...Array(6).keys()].map(m=>kwhM*(m+1)/1.96/1e6);
+  document.getElementById('nM3').textContent=fmt(m3[5],1)+' M m³';
+  document.getElementById('nGwh').textContent=fmt(kwhM*6/1e6,1)+' GWh';
+  document.getElementById('nCo2').textContent=fmt(kwhM*6*CO2N/1000)+' t';
+  const s=document.getElementById('nChart');s.innerHTML='';const L=50,T=10,W=650,Hh=180,max=Math.ceil(m3[5]*1.15/5)*5||5;axisY(s,L,L+W,max,Hh,T);const bw=W/6;
+  m3.forEach((v,i)=>{const hh=v/max*Hh,x=L+i*bw+bw*.22,w=bw*.56;el('path',{d:bar(x,T+Hh-hh,w,T+Hh),fill:'#1d7fc4'},s);
+    if(i===5||i===0)el('text',{x:x+w/2,y:T+Hh-hh-6,'text-anchor':'middle','font-size':11.5,'font-weight':700,fill:'#202020'},s).textContent=fmt(v,1)+' M m³';
+    const r=el('rect',{x:L+i*bw,y:T,width:bw,height:Hh,fill:'transparent'},s);r.onmousemove=e=>showTip(e,`<b>Mes ${i+1}</b><br>${fmt(v,2)} millones de m³ acumulados`);r.onmouseleave=hideTip;
+    el('text',{x:L+i*bw+bw/2,y:T+Hh+16,'text-anchor':'middle','font-size':11,fill:'#666'},s).textContent='Mes '+(i+1)});
+}
+
+// ===== ASISTENTE =====
+function lastBills(h){const f=h.facturas.filter(x=>x.estado!=='Cancelada');return [f[f.length-1],f[f.length-2]]}
+function answer(q){
+  const h=H[st.h],t=q.toLowerCase(),[last,prev]=lastBills(h),pend=h.facturas.filter(x=>x.estado==='Pendiente').length;
+  const peakHr=h.curva.indexOf(Math.max(...h.curva));
+  if(/sub|aument|alta|cara|por qu/.test(t)){
+    const d=prev?last.kwh-prev.kwh:0;
+    return d>0?`📈 Tu última factura subió ${fmt(d,1)} kWh frente a la anterior (${fmt(prev.kwh,1)} → ${fmt(last.kwh,1)} kWh), unos ${cop(d*h.tarifa)} más.\nTu hora de mayor consumo es a las *${peakHr}:00* y el ${fmt(h.pct_punta*100)}% de tu energía cae entre 6 y 9 p. m.${h.senales.senal_motor||h.senales.senal_base_alta?'\n🧊 Además, tu medidor muestra consumo constante de madrugada: puede ser una nevera antigua.':''}`
+      :`📉 ¡Buenas noticias! Tu última factura bajó ${fmt(-d,1)} kWh frente a la anterior. Sigue así.`}
+  if(/factura|pagar|cu[aá]nto|debo|vence/.test(t))return `🧾 Tu última factura: *${cop(last.valor)}* por ${fmt(last.kwh,1)} kWh, vence el ${last.vence}.${pend>1?`\n⚠️ Tienes ${pend} facturas pendientes. ¿Quieres un acuerdo de pago o Energía Prepago?`:''}\n👉 Pagar por PSE`;
+  if(/nevera|aparato|consume m[aá]s|gasta|electrodom/.test(t)){const b=breakdown(h).sort((a,b)=>b.kwh-a.kwh)[0];return `🔍 Según tu medidor, lo que más pesa es *${b.n}*: unos ${fmt(b.kwh)} kWh al mes (${cop(b.kwh*h.tarifa)}).${b.flag?'\n⚠️ Tiene señales de ineficiencia.':''}\nEs una inferencia: mira tu casa 3D para ver el detalle.`}
+  if(/co2|huella|clima|ni[ñn]o|calent/.test(t))return `🌎 Tu huella eléctrica es de ${fmt(h.kwh_mes*.126,1)} kg de CO₂ al mes. En El Niño, con más térmicas, la misma energía emitiría unos ${fmt(h.kwh_mes*CO2N,1)} kg.\nEl Niño es un ciclo natural, pero el calentamiento global puede intensificar sus sequías. Ahorrar energía cuida el agua y el clima.`;
+  if(/ahorr|consejo|recomend|bajar/.test(t))return '🌱 Tus mejores opciones:\n'+h.portafolio.map((p,i)=>`${i+1}. ${p.producto}: −${fmt(p.kwh_mes)} kWh, ${cop(p.cop_mes)}/mes`).join('\n');
+  if(/punta|hora|cu[aá]ndo/.test(t))return `⏰ Evita 6 a 9 p. m.: es la hora punta. Tú consumes más a las *${peakHr}:00*. Mueve lavadora y plancha a después de las 9 p. m. o al mediodía.`;
+  if(/ice|puntaje|[ií]ndice/.test(t))return `📊 Tu ICE es *${h.ICE}/100* (${h.segmento}). Tu punto fuerte es ${SUBN[maxK(h.sub)]} y lo que más puedes mejorar es ${SUBN[minK(h.sub)]}.`;
+  return '🤖 Puedo ayudarte con: *¿por qué subió mi factura?*, *¿qué aparato consume más?*, *mi huella de CO₂*, *consejos para ahorrar* o *¿cuándo es la hora punta?*';
+}
+let recog=null;
+function setupAssistant(){
+  const box=document.getElementById('waIn');if(!box)return;
+  const inp=document.getElementById('waTxt'),body=document.getElementById('waBody');
+  const say=t=>{try{const u=new SpeechSynthesisUtterance(t.replace(/[*_]/g,'').replace(/[\u{1F300}-\u{1FAFF}☀-➿]/gu,''));u.lang='es-CO';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+  const add=(who,txt)=>{const d=document.createElement('div');d.className='msg'+(who==='me'?' me':'');d.innerHTML=txt.replace(/\*(.+?)\*/g,'<b>$1</b>')+`<span class="t">ahora${who==='me'?' ✓✓':''}</span>`;body.appendChild(d);body.scrollTop=1e6};
+  const ask=q=>{if(!q.trim())return;add('me',q);inp.value='';setTimeout(()=>{const a=answer(q);add('bot',a);if(document.getElementById('waVoice').dataset.on==='1')say(a)},400)};
+  document.getElementById('waSend').onclick=()=>ask(inp.value);inp.onkeydown=e=>{if(e.key==='Enter')ask(inp.value)};
+  const vb=document.getElementById('waVoice');vb.onclick=()=>{vb.dataset.on=vb.dataset.on==='1'?'0':'1';vb.textContent=vb.dataset.on==='1'?'🔊':'🔈';toast(vb.dataset.on==='1'?'🔊 El asistente leerá sus respuestas en voz alta':'🔈 Voz desactivada')};
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mb=document.getElementById('waMic');
+  if(!SR){mb.title='Tu navegador no permite dictado';mb.onclick=()=>toast('🎙️ Tu navegador no permite dictado. Prueba en Chrome.')}
+  else mb.onclick=()=>{recog=new SR();recog.lang='es-CO';mb.classList.add('rec');recog.onresult=e=>{mb.classList.remove('rec');ask(e.results[0][0].transcript)};recog.onend=()=>mb.classList.remove('rec');recog.start()};
+}
+
+// ===== CASA 3D =====
+function breakdown(h){
+  const c=h.curva,base=Math.min(...[2,3,4].map(i=>c[i])),ex=i=>Math.max(0,c[i]-base);
+  const sum=(a,b,f)=>{let s=0;for(let i=a;i<=b;i++)s+=ex(i);return s*30*f};
+  let parts=[{k:'nevera',n:'Nevera y equipos siempre encendidos',kwh:base*24*30,flag:h.senales.senal_motor||h.senales.senal_base_alta,ico:'🧊'},
+    {k:'ducha',n:'Ducha eléctrica / calentador',kwh:sum(5,7,h.senales.senal_ducha?.8:.35),flag:h.senales.senal_ducha,ico:'🚿'},
+    {k:'cocina',n:'Cocina y plancha',kwh:sum(11,13,.5)+sum(17,18,.3),ico:'🍳'},
+    {k:'lavadora',n:'Lavadora',kwh:sum(9,16,.25),ico:'🧺'},
+    {k:'tv',n:'TV, luces y entretenimiento',kwh:sum(19,23,.7),ico:'📺'}];
+  let tot=parts.reduce((s,p)=>s+p.kwh,0),f=h.kwh_mes/tot;parts.forEach(p=>p.kwh*=f);const cap=h.kwh_mes*.45;if(parts[0].kwh>cap){const extra=parts[0].kwh-cap;parts[0].kwh=cap;const rest=parts.slice(1),rs=rest.reduce((s,p)=>s+p.kwh,0)||1;rest.forEach(p=>p.kwh+=extra*(rs>1?p.kwh/rs:1/rest.length))}return parts;
+}
+function applHour(h,k,hr){const c=h.curva,base=Math.min(c[2],c[3],c[4]),ex=Math.max(0,c[hr]-base);
+  return {nevera:base,ducha:hr>=5&&hr<=7?ex*(h.senales.senal_ducha?.8:.35):0,cocina:(hr>=11&&hr<=13?ex*.5:0)+(hr>=17&&hr<=18?ex*.3:0),lavadora:hr>=9&&hr<=16?ex*.25:0,tv:hr>=19&&hr<=23?ex*.7:hr>=18?ex*.3:0}[k]}
+let hPick='nevera';
+function renderCasa(){
+  const h=H[st.h],hr=+document.getElementById('hHour').value;document.getElementById('hHourL').textContent=hr+':00';
+  const s=document.getElementById('house');s.innerHTML='';
+  const S=46,cx=390,cy=150,c30=Math.cos(Math.PI/6),s30=.5;
+  const P=(x,y,z)=>[cx+(x-y)*c30*S,cy+(x+y)*s30*S-z*S];const pts=a=>a.map(p=>P(...p).join(',')).join(' ');
+  const poly=(a,f,o={})=>el('polygon',Object.assign({points:pts(a),fill:f},o),s);
+  const box=(x,y,z,w,d,hh,col,o={})=>{const g=el('g',o,s);const add=(a,f,op)=>el('polygon',{points:pts(a),fill:f,stroke:'rgba(0,0,0,.15)','stroke-width':1,opacity:op??1},g);
+    add([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+hh],[x,y+d,z+hh]],shade(col,-.18));add([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+hh],[x+w,y,z+hh]],shade(col,-.32));add([[x,y,z+hh],[x+w,y,z+hh],[x+w,y+d,z+hh],[x,y+d,z+hh]],col);return g};
+  // suelo y muros
+  poly([[0,0,0],[7,0,0],[7,5,0],[0,5,0]],'#f3efe6',{stroke:'#d8d0bf'});
+  poly([[0,0,0],[7,0,0],[7,0,2.3],[0,0,2.3]],'#e6eef0',{opacity:.9});poly([[0,0,0],[0,5,0],[0,5,2.3],[0,0,2.3]],'#d7e3e6',{opacity:.9});
+  poly([[3.6,0,0],[3.6,2.4,0],[3.6,2.4,1.1],[3.6,0,1.1]],'#cfdadd');poly([[0,2.6,0],[2.4,2.6,0],[2.4,2.6,1.1],[0,2.6,1.1]],'#cfdadd');
+  const lbl=(x,y,t)=>{const [a,b]=P(x,y,0);el('text',{x:a,y:b,'text-anchor':'middle','font-size':12,fill:'#8a8270','font-weight':700},s).textContent=t};
+  lbl(2.2,1.7,'COCINA');lbl(6.1,1.7,'BAÑO');lbl(1.6,4.3,'SALA');lbl(4.2,4.6,'PATIO');
+  const AP=[{k:'nevera',x:.25,y:.25,w:.8,d:.7,h:1.8},{k:'cocina',x:1.5,y:.25,w:1.3,d:.7,h:.9},{k:'ducha',x:5.8,y:.25,w:.9,d:.9,h:2},{k:'tv',x:.25,y:3.3,w:.3,d:1.3,h:1.1},{k:'lavadora',x:5.6,y:3.4,w:.8,d:.8,h:.95}];
+  const mx=Math.max(...AP.map(a=>Math.max(...[...Array(24).keys()].map(i=>applHour(h,a.k,i)))),.01);
+  const B=breakdown(h);
+  AP.forEach(a=>{const v=applHour(h,a.k,hr),r=Math.min(1,v/mx),bk=B.find(b=>b.k===a.k);
+    const col=r<.05?'#c8d1cc':r<.4?'#7ad400':r<.7?'#f2a600':'#e53935';
+    const g=box(a.x,a.y,0,a.w,a.d,a.h,col,{class:'appl'});
+    if(bk.flag){const [gx,gy]=P(a.x+a.w/2,a.y+a.d/2,a.h+.35);el('circle',{cx:gx,cy:gy,r:13,fill:'#e53935',class:'hot'},s);el('text',{x:gx,y:gy+4,'text-anchor':'middle','font-size':12,fill:'#fff','font-weight':800},s).textContent='!'}
+    const [tx,ty]=P(a.x+a.w/2,a.y+a.d/2,a.h+.8);el('text',{x:tx,y:ty,'text-anchor':'middle','font-size':18},s).textContent=bk.ico;
+    g.onclick=()=>{hPick=a.k;renderCasa()};g.onmousemove=e=>showTip(e,`<b>${bk.n}</b><br>${fmt(v,2)} kWh a las ${hr}:00 (estimado)`);g.onmouseleave=hideTip;
+    if(hPick===a.k){const [px,py]=P(a.x+a.w/2,a.y+a.d/2,0);el('ellipse',{cx:px,cy:py+4,rx:42,ry:20,fill:'none',stroke:'#007934','stroke-width':3,'stroke-dasharray':'5 4'},s)}
+  });
+  if(h.senales.senal_solar){const sun=hr>=6&&hr<=17;box(2.6,.2,2.6,3,1.6,.08,sun?'#1d4f91':'#2b3a4a');const [x,y]=P(4.1,1,2.9);el('text',{x,y,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#1d4f91'},s).textContent=sun?'☀️ Paneles generando':'Paneles en reposo'}
+  const tot=B.reduce((s2,b)=>s2+b.kwh,0);
+  document.getElementById('hBreak').innerHTML=[...B].sort((a,b)=>b.kwh-a.kwh).map(b=>`<div class="subrow" style="grid-template-columns:150px 1fr 62px;cursor:pointer" onclick="hPick='${b.k}';renderCasa()"><span>${b.ico} ${({nevera:'Nevera',ducha:'Ducha',cocina:'Cocina',lavadora:'Lavadora',tv:'TV y luces'})[b.k]} ${b.flag?'<b style="color:#e53935">!</b>':''}</span><div class="track"><div class="fill" style="width:${b.kwh/tot*100}%;background:${b.flag?'#e53935':'#007934'}"></div></div><b class="num">${fmt(b.kwh)} kWh</b></div>`).join('');
+  const b=B.find(x=>x.k===hPick),tip={nevera:'Una nevera de más de 10 años puede gastar el doble. Revisa el empaque y la temperatura (3 a 5 °C).',ducha:'Duchas de 5 minutos y temporizador: es la carga más alta del día.',cocina:'Usa tapa en las ollas y aprovecha el calor residual.',lavadora:'Carga completa, agua fría y fuera de 6 a 9 p. m.',tv:'Desconecta los equipos en espera: consumen aunque estén apagados.'}[hPick];
+  document.getElementById('hPick').innerHTML=`<div class="ico">${b.ico}</div><div><b>${b.n}</b><p>≈ ${fmt(b.kwh)} kWh/mes · ${cop(b.kwh*h.tarifa)} · ${fmt(b.kwh*.126,1)} kg CO₂</p><p>${b.flag?'⚠️ Señal de ineficiencia detectada. ':''}${tip}</p></div>`;
+}
+function shade(hex,p){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=x=>Math.max(0,Math.min(255,Math.round(x+(p<0?x*p:(255-x)*p))));return '#'+[f(r),f(g),f(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}
+
+// ===== HUELLA + BOSQUE =====
+function renderHuella(){
+  const h=H[st.h],avg=IDS.reduce((s,i)=>s+H[i].kwh_mes,0)/IDS.length;
+  document.getElementById('cfNow').textContent=fmt(h.kwh_mes*.126,1)+' kg CO₂/mes';
+  document.getElementById('cfNowD').textContent=`${fmt(h.kwh_mes)} kWh × 0,126 kg/kWh (factor supuesto, año normal)`;
+  document.getElementById('cfNino').textContent=fmt(h.kwh_mes*CO2N,1)+' kg CO₂/mes';
+  const d=(h.kwh_mes/avg-1)*100;document.getElementById('cfCmp').textContent=(d>0?'+':'')+fmt(d)+'%';document.getElementById('cfCmp').style.color=d>0?'#c62828':'#007934';
+  document.getElementById('cfCmpD').textContent=`El promedio del barrio emite ${fmt(avg*.126,1)} kg al mes`;
+  const acts=[...h.portafolio.map(p=>({n:p.producto,kg:p.kwh_mes*CO2N,ico:icoFor(p.producto)})),{n:'Mover cargas fuera de 6 a 9 p. m.',kg:h.kw_evitable*30*CO2N,ico:'🌙'},{n:'Desconectar equipos en espera',kg:h.kwh_mes*.05*CO2N,ico:'🔌'}].sort((a,b)=>b.kg-a.kg);
+  document.getElementById('cfActs').innerHTML=acts.map(a=>`<div class="rec"><div class="ico">${a.ico}</div><div><b>${a.n}</b></div><div class="save"><b style="color:var(--brand)">−${fmt(a.kg,1)} kg CO₂</b><br>al mes</div></div>`).join('');
+  const m=+document.getElementById('fMes').value;document.getElementById('fMesL').textContent=m+(m===1?' mes':' meses');
+  const trees=id=>retoKwh(id)*m*CO2N/10;
+  const mine=trees(st.h),all=IDS.reduce((s,i)=>s+trees(i),0);
+  document.getElementById('fMine').textContent=fmt(mine,1);document.getElementById('fAll').textContent=fmt(Math.floor(all));
+  document.getElementById('fAllD').textContent=`${fmt(all*10)} kg de CO₂ evitados · con 1.000.000 de hogares: ${fmt(all/IDS.length*NH*ADOP/100)} siembras reales`;
+  const s=document.getElementById('forest');s.innerHTML='';
+  el('rect',{x:0,y:150,width:560,height:70,fill:'#d9efc4',rx:12},s);
+  let seedF=7;const rr=()=>{seedF=(seedF*9301+49297)%233280;return seedF/233280};
+  const nAll=Math.floor(all),nMine=Math.max(1,Math.round(mine));
+  const order=[...Array(Math.min(nAll,90)).keys()].map(i=>({i,x:20+rr()*520,y:150+rr()*55,sc:.6+rr()*.6,isMine:i<nMine})).sort((a,b)=>(a.isMine-b.isMine)||(a.y-b.y));
+  for(const t of order){const {x,y,isMine}=t,sc=isMine?1.25:t.sc;
+    const g=el('g',{transform:`translate(${x},${y}) scale(${sc})`},s);
+    el('rect',{x:-3,y:-4,width:6,height:16,fill:'#7a5230'},g);el('polygon',{points:'0,-46 -18,-4 18,-4',fill:isMine?'#7ad400':'#2f9e5f'},g);el('polygon',{points:'0,-60 -13,-28 13,-28',fill:isMine?'#9be635':'#3cb371'},g);}
+  el('text',{x:14,y:24,'font-size':12,fill:'#666'},s).textContent='Verde claro = mis árboles';
+}
+
+function renderUserBanner(){const b=document.getElementById('uBanner');if(!b)return;b.classList.toggle('show',st.nino&&role==='user');b.innerHTML=`<div class="ninobox">☀️ <b>EPM activó la alerta El Niño (${nInt}).</b> Empiezan las Horas Verdes: mueve tu consumo fuera de 6 a 9 p. m. y suma puntos. Tu meta: ahorrar ${fmt(H[st.h].kwh_mes*INT[nInt].ah)} kWh este mes.</div>`}
+window.renderCasa=renderCasa;
 // ===== navegación =====
-function renderAll(){renderWA();renderSem();renderHogar();renderReto();renderEpm();renderGrupo();renderTwin();renderMetas();renderCampanas()}
-function show(v){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));['inicio','wa','sem','hogar','metas','reto','epm','grupo','campanas'].forEach(x=>document.getElementById('v-'+x).classList.toggle('hidden',x!==v));document.getElementById('hhBar').classList.toggle('hidden',['epm','inicio','grupo','campanas'].includes(v));window.scrollTo(0,0);renderAll()}
+function renderAll(){renderWA();renderSem();renderHogar();renderReto();renderEpm();renderGrupo();renderTwin();renderMetas();renderCampanas();renderNino();renderCasa();renderHuella();renderUserBanner()}
+function show(v){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));['inicio','wa','sem','hogar','metas','reto','epm','grupo','campanas','nino','casa','huella'].forEach(x=>document.getElementById('v-'+x).classList.toggle('hidden',x!==v));document.getElementById('hhBar').classList.toggle('hidden',['epm','inicio','grupo','campanas','nino'].includes(v));window.scrollTo(0,0);renderAll()}
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 sel.onchange=()=>{st.h=sel.value;renderAll()};
 document.getElementById('ninoBtn').onclick=e=>{st.nino=!st.nino;e.currentTarget.classList.toggle('on',st.nino);renderAll()};
-document.getElementById('hour').oninput=renderSem;document.getElementById('adop').oninput=renderEpm;document.getElementById('scale').onchange=renderEpm;
+document.getElementById('hour').oninput=renderSem;document.getElementById('hHour').oninput=renderCasa;document.getElementById('fMes').oninput=renderHuella;document.getElementById('nAdop').oninput=renderNino;setupAssistant();document.getElementById('adop').oninput=renderEpm;document.getElementById('scale').onchange=renderEpm;
 IDS.forEach(id=>{const o=document.createElement('option');o.value=id;o.textContent=`${id} · ICE ${H[id].ICE} · ${H[id].perfil}`;document.getElementById('lgHome').appendChild(o)});
 renderAll();
 </script>
