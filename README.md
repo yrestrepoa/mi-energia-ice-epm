@@ -14,6 +14,11 @@ Un mismo motor, el **ICE (0-100)**, calculado cada noche con la lectura horaria 
 - **Cliente (hogar):** Mi hogar (ICE, factura y pago PSE, portafolio), asistente que responde por texto y voz con sus datos reales, gemelo 3D de la casa con los aparatos inferidos por NILM, semáforo, Mi huella de CO₂ con el bosque del barrio, Mis metas y reto de barrio con los vecinos anonimizados.
 - **Plataforma EPM:** gemelo digital, simulador "Botón El Niño" por intensidad, ficha de cualquier cliente, centro de campañas por segmento, vista El Niño y vista Grupo EPM.
 
+- **Empresa:** ICE empresarial, penalización por energía reactiva, oportunidades priorizadas y respuesta de demanda (datos sintéticos, señalados en pantalla).
+
+## Accesibilidad
+Explicación en lenguaje sencillo en cada pantalla con lectura en voz alta, texto grande, alto contraste, modo simple, reducir animaciones, navegación por teclado, enlace para saltar al contenido, etiquetas para lectores de pantalla y semáforo con formas y palabras (no solo color).
+
 ## Contenido
 - `index.html`: plataforma interactiva con el gemelo digital energético, WhatsApp, semáforo, ficha del hogar, reto de barrio, vista EPM ante El Niño y vista transversal del Grupo EPM (energía, agua y gas). Es un solo archivo estático: ábrelo en el navegador o despliégalo en Vercel o Netlify.
 - `notebook/ICE_EPM.ipynb`: ETL → variables → perfiles (K-Means) → salud de pago (regresión logística) → ICE → señales NILM → portafolio → estrategia ante El Niño.
