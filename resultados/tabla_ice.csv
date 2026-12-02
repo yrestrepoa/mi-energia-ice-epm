@@ -1,23 +1,23 @@
 ﻿id_service,perfil,patron,ICE,segmento_ICE,sub_eficiencia,sub_punta,sub_pago,sub_calidad,sub_estabilidad,kwh_mes,pct_punta,p_mora
-H19,Extremo,Diurno (en casa),31,Crítico,0,70,37,2,58,229.356,0.145,0.633
-H22,Extremo,Diurno (en casa),38,Crítico,16,68,32,25,58,198.504,0.147,0.682
-H21,Extremo,Diurno (en casa),42,En riesgo,0,59,68,50,61,218.903,0.154,0.318
-H10,Medio,Equilibrado,43,En riesgo,51,11,65,29,78,156.313,0.191,0.349
-H13,Medio,Equilibrado,45,En riesgo,33,21,65,77,54,178.356,0.183,0.35
-H15,Moderado,Pico nocturno,47,En riesgo,100,0,21,81,7,96.84,0.222,0.786
-H09,Extremo,Diurno (en casa),47,En riesgo,18,89,64,18,35,196.234,0.131,0.362
-H11,Medio,Equilibrado,47,En riesgo,65,0,68,44,74,139.515,0.2,0.316
-H20,Extremo,Diurno (en casa),48,En riesgo,9,88,71,8,78,206.82,0.132,0.293
-H06,Medio,Pico nocturno,48,En riesgo,68,31,27,55,58,135.935,0.176,0.727
-H18,Medio,Diurno (en casa),49,En riesgo,33,58,71,29,59,177.881,0.155,0.291
-H14,Extremo,Diurno (en casa),52,En riesgo,24,62,66,52,82,189.415,0.152,0.339
-H03,Moderado,Equilibrado,58,Estable,86,14,43,94,58,114.351,0.189,0.574
-H12,Medio,Equilibrado,60,Estable,55,54,55,94,53,151.974,0.158,0.454
-H16,Moderado,Pico nocturno,60,Estable,84,56,43,46,51,116.962,0.157,0.566
-H07,Moderado,Equilibrado,61,Estable,89,9,66,88,56,110.682,0.193,0.343
-H02,Moderado,Carga base alta,63,Estable,96,100,20,0,58,102.457,0.111,0.804
-H04,Moderado,Equilibrado,63,Estable,80,56,63,44,58,121.567,0.157,0.369
-H17,Medio,Equilibrado,67,Estable,72,47,73,87,58,130.604,0.163,0.272
-H05,Moderado,Diurno (en casa),69,Estable,89,69,70,30,69,110.13,0.147,0.3
-H08,Medio,Diurno (en casa),70,Estable,66,100,49,71,50,138.436,0.122,0.508
-H01,Eficiente,Equilibrado,80,Ejemplar,100,77,64,82,58,67.721,0.141,0.355
+H19,Extremo,Diurno (en casa),30,Crítico,0,70,33,2,58,229.356,0.145,0.671
+H22,Extremo,Diurno (en casa),39,Crítico,16,68,40,25,58,198.504,0.147,0.6
+H21,Extremo,Diurno (en casa),40,Crítico,0,59,55,50,61,218.903,0.154,0.448
+H13,Medio,Equilibrado,43,En riesgo,33,21,57,77,54,178.356,0.183,0.435
+H10,Medio,Equilibrado,43,En riesgo,51,11,65,29,78,156.313,0.191,0.351
+H18,Medio,Diurno (en casa),45,En riesgo,33,58,52,29,59,177.881,0.155,0.482
+H11,Medio,Equilibrado,45,En riesgo,65,0,56,44,74,139.515,0.2,0.439
+H20,Extremo,Diurno (en casa),46,En riesgo,9,88,61,8,78,206.82,0.132,0.387
+H09,Extremo,Diurno (en casa),47,En riesgo,18,89,64,18,35,196.234,0.131,0.363
+H06,Medio,Pico nocturno,49,En riesgo,68,31,35,55,58,135.935,0.176,0.648
+H15,Moderado,Pico nocturno,50,En riesgo,100,0,34,81,7,96.84,0.222,0.657
+H14,Extremo,Diurno (en casa),51,En riesgo,24,62,59,52,82,189.415,0.152,0.407
+H16,Moderado,Pico nocturno,57,Estable,84,56,31,46,51,116.962,0.157,0.692
+H07,Moderado,Equilibrado,58,Estable,89,9,52,88,56,110.682,0.193,0.481
+H03,Moderado,Equilibrado,60,Estable,86,14,53,94,58,114.351,0.189,0.471
+H04,Moderado,Equilibrado,62,Estable,80,56,59,44,58,121.567,0.157,0.406
+H12,Medio,Equilibrado,63,Estable,55,54,68,94,53,151.974,0.158,0.321
+H17,Medio,Equilibrado,64,Estable,72,47,58,87,58,130.604,0.163,0.421
+H02,Moderado,Carga base alta,66,Estable,96,100,33,0,58,102.457,0.111,0.675
+H05,Moderado,Diurno (en casa),67,Estable,89,69,56,30,69,110.13,0.147,0.439
+H08,Medio,Diurno (en casa),71,Ejemplar,66,100,53,71,50,138.436,0.122,0.473
+H01,Eficiente,Equilibrado,81,Ejemplar,100,77,68,82,58,67.721,0.141,0.321

@@ -9,9 +9,9 @@ Al entrar eliges un perfil: **Hogar**, **Empresa** o **EPM admin**. Es una demos
 
 | Perfil | Qué encuentra |
 |---|---|
-| 🏠 Hogar | **Mi hogar** (ICE, consumo, portafolio sugerido), **Mi factura** (factura digital, formas de pago, acuerdo en cuotas, recordatorios), **Mi casa 3D** (aparatos inferidos con NILM), **Pantalla del hogar** (semáforo y enchufes inteligentes), **Mi huella** (CO₂ y bosque del barrio) y **Metas y reto** (meta CREG 101 120, agua y reto de barrio). El **asistente** es una ventana flotante que responde con los datos del hogar, por texto o voz. |
+| 🏠 Hogar | **Mi hogar** (ICE, consumo y 3 productos en orden de prioridad, cada uno con su razón), **Mi factura** (factura digital, formas de pago, acuerdo en cuotas, recordatorios), **Mi casa 3D** (aparatos inferidos con NILM), **Pantalla del hogar** (semáforo y enchufes inteligentes), **Mi huella** (CO₂ y bosque del barrio) y **Metas y reto** (meta CREG 101 120, agua y reto de barrio). El **asistente** es una ventana flotante que responde con los datos del hogar, por texto o voz. |
 | 🏭 Empresa | ICE empresarial, penalización por energía reactiva y oportunidades enlazadas a los servicios y canales reales de EPM. Datos sintéticos, señalados en pantalla. |
-| 🛡️ EPM | Gemelo digital de la demanda, ficha de cualquier cliente, simulador El Niño con escenarios, campañas por segmento, tabla ICE con pruebas de robustez y vista Grupo EPM. |
+| 🛡️ EPM | Un recorrido de 4 pasos (Detectar en la Tabla ICE, Entender en la ficha del hogar, Actuar con una campaña, Medir en el simulador) sobre: gemelo digital de la demanda, ficha de cualquier cliente, simulador El Niño con escenarios, campañas por segmento, tabla ICE con pruebas de robustez y vista Grupo EPM. |
 
 ## Módulos del reto y dónde están
 | Módulo | Notebook | Plataforma |
@@ -32,7 +32,7 @@ Al entrar eliges un perfil: **Hogar**, **Empresa** o **EPM admin**. Es una demos
 | Calidad de carga (reactiva y carga base nocturna) | 15% |
 | Estabilidad y tendencia | 10% |
 
-**Robustez:** si cada peso se mueve ±10%, el ranking se mantiene (Spearman 0,99) y solo 3,7% de los hogares cambia de segmento. El modelo de mora tiene AUC 0,67 (IC 95%: 0,58 a 0,75). Con 22 hogares no supera la línea base del historial de pago (0,70); se recalibra con la base completa de EPM.
+**Robustez:** si cada peso se mueve ±10%, el ranking se mantiene (Spearman 0,996) y solo 2,6% de los hogares cambia de segmento. El modelo de mora es un bosque aleatorio con AUC 0,72 (IC 95%: 0,63 a 0,79), validado por hogar y con 20 repeticiones. Supera por poco a la línea base del historial de pago (0,70); además del historial aportan el alza de la factura, los días de retraso y la energía reactiva.
 
 ## Impacto ante El Niño
 Sobre 1.000.000 de clientes residenciales:

@@ -145,6 +145,12 @@ html.rm .scene *{animation:none!important}
 .chatfab{position:fixed;right:20px;bottom:20px;z-index:15;border:0;border-radius:999px;background:var(--brand);color:#fff;font:inherit;font-weight:700;font-size:22px;padding:12px 18px;display:flex;align-items:center;gap:8px;box-shadow:0 10px 30px rgba(0,121,52,.4);cursor:pointer}.chatfab span{font-size:14.5px}.chatfab.hidden,.chatpop.hidden{display:none}
 .chatpop{position:fixed;right:20px;bottom:86px;z-index:16;width:380px;max-width:calc(100vw - 24px);box-shadow:0 20px 60px rgba(0,0,0,.3);border-radius:24px}
 .chatpop .screen{height:min(600px,calc(100vh - 120px))}.chatx{position:absolute;right:10px;top:10px;z-index:2;border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:50%;width:30px;height:30px;cursor:pointer}
+.story{display:flex;gap:0;max-width:1240px;margin:14px auto 0;padding:0 28px}.story.hidden{display:none}
+.story button{flex:1;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink2);padding:9px 12px;cursor:pointer;text-align:left}
+.story button:first-child{border-radius:999px 0 0 999px}.story button:last-child{border-radius:0 999px 999px 0}.story button+button{border-left:0}
+.story i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#edf1ee;display:grid;place-items:center;font-size:12px;flex:none}.story small{font-weight:400;font-size:11.5px;margin-left:auto;opacity:.8}
+.story button.on{background:var(--soft);color:var(--deep)}.story button.on i{background:var(--brand);color:#fff}
+@media(max-width:800px){.story{padding:0 12px}.story small{display:none}}
 .paybtn{border:0;background:var(--brand);color:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
 .fchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.fchips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font:inherit;font-size:12.5px;cursor:pointer}
 .fchips button.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
@@ -274,6 +280,7 @@ html.rm *,html.rm *::before{animation:none!important;transition:none!important}
   </nav>
 </header>
 <div id="a11y" class="hidden" role="dialog" aria-label="Opciones de accesibilidad"></div>
+<nav id="story" class="story hidden" aria-label="Recorrido de EPM"><button data-v="epm"><i>1</i>Detectar<small>Tabla ICE</small></button><button data-v="hogar"><i>2</i>Entender<small>Ficha del hogar</small></button><button data-v="campanas"><i>3</i>Actuar<small>Campaña</small></button><button data-v="nino"><i>4</i>Medir<small>MW, agua y mora</small></button></nav>
 <main id="main" tabindex="-1">
   <div id="explain" class="explain hidden" role="note" aria-live="polite"></div>
   <div class="bar" id="hhBar">
@@ -360,7 +367,7 @@ html.rm *,html.rm *::before{animation:none!important;transition:none!important}
     <div class="card c7"><h3>Consumo mensual (kWh)</h3><p class="hint">Medidor inteligente. La línea punteada es el consumo de subsistencia (130 kWh).</p><svg id="monthly" viewBox="0 0 640 230" width="100%"></svg></div>
     <div class="card c5 tech"><h3>Día típico (kWh por hora)</h3><p class="hint">La franja naranja es la hora punta</p><svg id="hourly" viewBox="0 0 460 230" width="100%"></svg>
       <div class="legend"><span><i style="background:var(--brand)"></i>Hoy</span><span id="lgShift" class="hidden"><i style="background:var(--peak)"></i>Moviendo 30% de la punta</span></div></div>
-    <div class="card c7"><h3>Portafolio sugerido</h3><p class="hint">Hasta 3 productos por hogar, justificados con datos, con ahorro mensual</p><div id="recs"></div></div>
+    <div class="card c7"><h3>Portafolio sugerido</h3><p class="hint">3 productos en orden de prioridad, cada uno con la razón tomada de su consumo</p><div id="recs"></div></div>
     <div class="card c5"><h3>Facturas</h3><p class="hint">Últimos periodos y estado de pago</p><div id="payRow" class="hidden" style="margin-bottom:10px"><button class="paybtn" onclick="show('factura')">Pagar o ver opciones</button></div><table><thead><tr><th>Periodo</th><th class="num">kWh</th><th class="num">Valor</th><th>Estado</th></tr></thead><tbody id="bills"></tbody></table></div>
   </div>
 </section>
@@ -703,7 +710,7 @@ function renderHogar(){
   const cr=el('line',{y1:T,y2:T+Hh,stroke:'#202020',opacity:0},s2);const hit=el('rect',{x:L2,y:T,width:W2,height:Hh,fill:'transparent'},s2);
   hit.onmousemove=e=>{const r=s2.getBoundingClientRect();const i=Math.max(0,Math.min(23,Math.round(((e.clientX-r.left)/r.width*460-L2)/(W2/23))));cr.setAttribute('x1',x(i));cr.setAttribute('x2',x(i));cr.setAttribute('opacity',.3);showTip(e,`<b>${i}:00</b><br>Hoy: ${fmt(c[i],3)} kWh`+(st.nino?`<br>Moviendo cargas: ${fmt(sh[i],3)} kWh`:''))};
   hit.onmouseleave=()=>{hideTip();cr.setAttribute('opacity',0)};document.getElementById('lgShift').classList.toggle('hidden',!st.nino);
-  document.getElementById('recs').innerHTML=h.portafolio.map(p=>`<div class="rec"><div class="ico">${icoFor(p.producto)}</div><div><b>${p.producto}</b><p>Por qué: ${p.razon}</p></div><div class="save"><b style="color:var(--brand)">−${fmt(p.kwh_mes,1)} kWh</b><br>${cop(p.cop_mes)}/mes</div></div>`).join('')+`<p class="muted">Ahorro total estimado: <b>${cop(h.portafolio.reduce((s,p)=>s+p.cop_mes,0))} al mes</b>.</p>`;
+  document.getElementById('recs').innerHTML=h.portafolio.map((p,k)=>`<div class="rec"><div class="ico">${icoFor(p.producto)}</div><div><b>${k+1}. ${p.producto}</b><p>${p.razon}</p></div><div class="save"><b style="color:var(--brand)">−${fmt(p.kwh_mes,1)} kWh</b><br>${cop(p.cop_mes)}/mes</div></div>`).join('')+`<p class="muted">Ahorro total estimado: <b>${cop(h.portafolio.reduce((s,p)=>s+p.cop_mes,0))} al mes</b>.</p>`;
   document.getElementById('bills').innerHTML=[...h.facturas].reverse().slice(0,6).map(b=>{const s=b.estado==='Pendiente'?badge('◷ Pendiente','#d9581a'):b.estado==='Cancelada'?badge('Cancelada','#666666'):b.retraso>5?badge(`! ${b.retraso} días tarde`,'#c62828'):badge('✓ A tiempo','#007934');
     return `<tr><td>${mesTxt(b.fecha.slice(0,7))}</td><td class="num">${fmt(b.kwh,1)}</td><td class="num">${cop(b.valor)}</td><td>${s}</td></tr>`}).join('');
 }
@@ -846,7 +853,7 @@ const ROLES={user:{views:['hogar','factura','casa','pantalla','huella','metas'],
 let role=null;
 function toast(t){const e=document.getElementById('toast');e.innerHTML=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),3200)}
 function enter(r){
-  role=r;document.getElementById('chatFab').classList.toggle('hidden',r!=='user');document.getElementById('chatPop').classList.add('hidden');document.getElementById('login').classList.add('hidden');
+  role=r;document.getElementById('story').classList.toggle('hidden',r!=='epm');document.getElementById('chatFab').classList.toggle('hidden',r!=='user');document.getElementById('chatPop').classList.add('hidden');document.getElementById('login').classList.add('hidden');
   if(r==='user'){st.h=document.getElementById('lgHome').value;sel.value=st.h}
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('hidden',!ROLES[r].views.includes(b.dataset.v)));
   const hb=document.querySelector('#nav button[data-v="hogar"]');hb.textContent=r==='user'?'🏠 Mi hogar':'🗂️ Ficha cliente';
@@ -1206,13 +1213,13 @@ function renderRob(){const c=document.getElementById('robCard');if(!c||!D.robust
   const NAMES={sub_eficiencia:'Subíndice eficiencia',sub_punta:'Subíndice punta',sub_pago:'Subíndice pago',sub_calidad:'Subíndice calidad',sub_estabilidad:'Subíndice estabilidad',kwh_mes:'Consumo kWh/mes',pct_punta:'% en hora punta',facturas_pendientes:'Facturas pendientes',mora_real:'Mora real (historial)'};
   const bars=v.map((k,j)=>[k,R.corr.m[i][j]]).filter(([k])=>k!=='ICE');
   c.innerHTML=`<h3>🔬 ¿Qué tan confiable es el ICE?</h3><p class="hint">Pruebas del notebook (sección 6b) para responder con datos, no con opinión</p>
-  <div class="grid" style="gap:12px"><div class="kpi c3"><div class="l">Ranking si los pesos cambian ±10%</div><div class="v">${fmt(R.pm10.spearman_media,2)}</div><div class="d">correlación de Spearman con el ICE original (1 = idéntico). Solo ${fmt(R.pm10.cambio_segmento_media*100,1)}% de hogares cambia de segmento</div></div>
-  <div class="kpi c3"><div class="l">Y si cambian ±25%</div><div class="v">${fmt(R.pm25.spearman_media,2)}</div><div class="d">peor caso típico (p5): ${fmt(R.pm25.spearman_p5,2)}. ${fmt(R.pm25.cambio_segmento_media*100,1)}% cambia de segmento</div></div>
-  <div class="kpi c3"><div class="l">Modelo de mora (AUC)</div><div class="v">${fmt(R.auc.auc,2)}</div><div class="d">intervalo 95%: ${fmt(R.auc.ic95[0],2)} a ${fmt(R.auc.ic95[1],2)}. Azar: 0,50</div></div>
-  <div class="kpi c3"><div class="l">Solo con el historial de pago</div><div class="v">${fmt(R.auc.base_historial,2)}</div><div class="d">Con 22 hogares el modelo <b>no supera</b> esta línea base. Lo decimos: con la base completa de EPM se recalibra</div></div></div>
+  <div class="grid" style="gap:12px"><div class="kpi c3"><div class="l">Ranking si los pesos cambian ±10%</div><div class="v">${fmt(R.pm10.spearman_media,3)}</div><div class="d">correlación de Spearman con el ICE original (1 = idéntico). Solo ${fmt(R.pm10.cambio_segmento_media*100,1)}% de hogares cambia de segmento</div></div>
+  <div class="kpi c3"><div class="l">Y si cambian ±25%</div><div class="v">${fmt(R.pm25.spearman_media,3)}</div><div class="d">peor caso típico (p5): ${fmt(R.pm25.spearman_p5,2)}. ${fmt(R.pm25.cambio_segmento_media*100,1)}% cambia de segmento</div></div>
+  <div class="kpi c3"><div class="l">Modelo de mora (AUC, ${R.auc.modelo.toLowerCase()})</div><div class="v">${fmt(R.auc.auc,2)}</div><div class="d">intervalo 95%: ${fmt(R.auc.ic95[0],2)} a ${fmt(R.auc.ic95[1],2)}. Validación agrupada por hogar, 20 repeticiones. Azar: 0,50</div></div>
+  <div class="kpi c3"><div class="l">Línea base: solo el historial de pago</div><div class="v">${fmt(R.auc.base_historial,2)}</div><div class="d">${R.auc.auc>R.auc.base_historial?`El modelo la supera por ${fmt(R.auc.auc-R.auc.base_historial,2)}: mejora pequeña con 22 hogares. Además del historial aportan el alza de la factura, los días de retraso y la energía reactiva`:`Con 22 hogares el modelo <b>no supera</b> esta línea base`}</div></div></div>
   <h3 style="margin-top:14px">Correlación del ICE con cada variable</h3><p class="hint">Spearman, 22 hogares. Verde: sube con el ICE; naranja: baja cuando el ICE sube</p>
   ${bars.map(([k,r])=>`<div class="subrow" style="grid-template-columns:190px 1fr 46px"><span>${NAMES[k]||k}</span><div class="track" style="position:relative;background:#f1f4f2"><div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:#bbb"></div><div class="fill" style="position:absolute;${r>=0?'left:50%':'right:50%'};width:${Math.abs(r)*50}%;background:${r>=0?'#007934':'#d9581a'}"></div></div><b class="num">${fmt(r,2)}</b></div>`).join('')}
-  <p class="muted" style="font-size:12.5px;margin:8px 0 0">Lectura: el ICE baja cuando el consumo sube (−0,71) y cuando hay más mora (−0,17). El subíndice de estabilidad casi no se relaciona con el ICE total: es candidato a perder peso con más datos.</p>`}
+  <p class="muted" style="font-size:12.5px;margin:8px 0 0">Lectura: el ICE baja cuando el consumo sube (${fmt(R.corr.m[i][v.indexOf('kwh_mes')],2)}). El subíndice de estabilidad va en sentido contrario al ICE total: es candidato a perder peso con más datos.</p>`}
 // ===== ESCENARIOS EL NIÑO =====
 function renderEsc(){const c=document.getElementById('escCard');if(!c||!D.nino.escenarios)return;const E=D.nino.escenarios;
   c.innerHTML=`<h3>📐 Impacto con rango, no con un solo número</h3><p class="hint">Sobre 1.000.000 de clientes residenciales. Mismo modelo, tres juegos de supuestos</p>
@@ -1261,8 +1268,8 @@ function renderWater(){const c=document.getElementById('waterCard');if(!c)return
 function labelSvgs(){document.querySelectorAll('main svg:not([role])').forEach(sv=>{sv.setAttribute('role','img');const t=sv.closest('.card,.twin')?.querySelector('h3,h1');sv.setAttribute('aria-label',t?t.textContent:'Gráfico')})}
 // ===== navegación =====
 function renderAll(){renderWA();renderSem();renderHogar();renderReto();renderEpm();renderGrupo();renderTwin();renderMetas();renderCampanas();renderNino();renderCasa();renderHuella();renderUserBanner();renderEmpresa();renderClim();renderShield();renderDR();renderWater();renderCreg();renderFactura();renderFxEpm();renderIhd();renderRob();renderEsc();labelSvgs()}
-function show(v){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));['inicio','factura','pantalla','sem','hogar','metas','reto','epm','grupo','campanas','nino','casa','huella','empresa'].forEach(x=>document.getElementById('v-'+x).classList.toggle('hidden',!(x===v||(v==='metas'&&x==='reto'&&role==='user'))));document.getElementById('hhBar').classList.toggle('hidden',['epm','inicio','grupo','campanas','nino','empresa'].includes(v));document.querySelectorAll('#nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));renderExplain(v);if(a11y.auto)setTimeout(readScreen,300);window.scrollTo(0,0);renderAll()}
-document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+function show(v){document.querySelectorAll('#story button').forEach(b=>{b.classList.toggle('on',b.dataset.v===v);b.dataset.v===v?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));['inicio','factura','pantalla','sem','hogar','metas','reto','epm','grupo','campanas','nino','casa','huella','empresa'].forEach(x=>document.getElementById('v-'+x).classList.toggle('hidden',!(x===v||(v==='metas'&&x==='reto'&&role==='user'))));document.getElementById('hhBar').classList.toggle('hidden',['epm','inicio','grupo','campanas','nino','empresa'].includes(v));document.querySelectorAll('#nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));renderExplain(v);if(a11y.auto)setTimeout(readScreen,300);window.scrollTo(0,0);renderAll()}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));document.querySelectorAll('#story button').forEach(b=>b.onclick=()=>{if(b.dataset.v==='hogar'&&H[st.h].segmento!=='Crítico'){const c=IDS.slice().sort((x,y)=>H[x].ICE-H[y].ICE)[0];st.h=c;sel.value=c}show(b.dataset.v)});
 sel.onchange=()=>{st.h=sel.value;renderAll()};document.getElementById('bz').onchange=renderEmpresa;buildA11y();applyA11y();
 document.getElementById('ninoBtn').onclick=e=>{st.nino=!st.nino;e.currentTarget.classList.toggle('on',st.nino);renderAll()};
 document.getElementById('hour').oninput=renderSem;document.getElementById('hHour').oninput=renderCasa;document.getElementById('fMes').oninput=renderHuella;document.getElementById('nAdop').oninput=renderNino;setupAssistant();document.getElementById('adop').oninput=renderEpm;document.getElementById('scale').onchange=renderEpm;
